@@ -48,6 +48,14 @@ cv:
           - Medical Image Analysis.
 
     Experience:
+      - company: Tencent, RoboticsX Lab
+        position: Research Intern
+        location: Shenzhen, China
+        start_date: 2026.11
+        end_date: current
+        highlights:
+          - Development of a Three-Dimensional Mesh Perception Algorithm for Massage Robots.
+          - Conduct research on embodied navigation agents, exploring structured spatial memory that integrates geometric maps, scene semantics, and object-level information, with a focus on tracking movable objects' locations and states and dynamically updating memory to support comprehensive environment understanding and navigation across tasks.
       - company: Alibaba, DAMO Academy, Medical AI Lab
         position: Research Intern
         location: Hangzhou, China
