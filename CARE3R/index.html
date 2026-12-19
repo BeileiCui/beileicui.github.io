@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7faf9" />
+    <title>CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font-family: "Segoe UI", Inter, Arial, sans-serif;
+        color: #142d40;
+        background: #f7faf9;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: clamp(48px, 11vh, 150px) 5vw;
+      }
+      main:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at top left, #d8eeea 0%, transparent 45%), radial-gradient(ellipse at bottom right, #e3ecf7 0%, transparent 48%);
+        z-index: -2;
+      }
+      .field {
+        position: absolute;
+        width: max(50%, 520px);
+        height: auto;
+        z-index: -1;
+        color: #348b83;
+        opacity: 0.32;
+        pointer-events: none;
+      }
+      .left {
+        left: -5%;
+        top: -2%;
+      }
+      .right {
+        bottom: -3%;
+        right: -5%;
+        transform: rotate(180deg);
+        color: #467999;
+      }
+      article {
+        text-align: center;
+        width: min(100%, 1080px);
+      }
+      h1 {
+        font-size: clamp(30px, 4.2vw, 56px);
+        line-height: 1.13;
+        letter-spacing: -0.038em;
+        font-weight: 650;
+        margin: 0 auto;
+        text-wrap: balance;
+      }
+      .name {
+        display: block;
+        font-size: clamp(65px, 8vw, 114px);
+        font-weight: 760;
+        line-height: 1;
+        letter-spacing: -0.055em;
+        margin: 0 0 30px;
+        color: #006d68;
+      }
+      .name i {
+        font-style: normal;
+        color: #1c435c;
+      }
+      .punct {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .byline {
+        font-size: clamp(17px, 1.48vw, 23px);
+        line-height: 1.65;
+        color: #263f50;
+        font-weight: 450;
+        margin: 0 auto;
+      }
+      .byline:before {
+        content: "";
+        display: block;
+        width: 68px;
+        height: 3px;
+        background: #299082;
+        border-radius: 2px;
+        margin: clamp(28px, 5vh, 54px) auto clamp(24px, 4vh, 40px);
+      }
+      .row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1px 1.8em;
+        margin: 5px 0;
+      }
+      .author {
+        white-space: nowrap;
+      }
+      @media (max-width: 740px) {
+        main {
+          padding: 64px 6vw;
+        }
+        .field {
+          width: 420px;
+          opacity: 0.23;
+        }
+        .left {
+          left: -75px;
+          top: -31px;
+        }
+        .right {
+          right: -75px;
+          bottom: -31px;
+        }
+        h1 {
+          font-size: clamp(25px, 7.35vw, 38px);
+        }
+        .name {
+          margin-bottom: 22px;
+        }
+        .wide {
+          display: none;
+        }
+        .row {
+          display: contents;
+        }
+        .byline {
+          display: flex;
+          justify-content: center;
+          gap: 5px 20px;
+          flex-wrap: wrap;
+          max-width: 352px;
+          font-size: 16px;
+        }
+        .byline:before {
+          width: 100%;
+          height: 2px;
+          background: linear-gradient(to right, transparent 42%, #299082 42% 58%, transparent 58%);
+          margin: 24px auto 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg class="field left" aria-hidden="true" viewBox="0 0 720 380" fill="none">
+        <defs>
+          <g id="wave" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-dasharray=".2 6">
+            <path id="ridge" d="M-12 238 C160 395 218 -58 421 38 S622 133 765 -85" />
+            <use href="#ridge" transform="translate(-5 -7)" />
+            <use href="#ridge" transform="translate(-10 -14)" />
+            <use href="#ridge" transform="translate(-15 -21)" />
+            <use href="#ridge" transform="translate(-20 -28)" />
+          </g>
+          <g id="field">
+            <use href="#wave" />
+            <use href="#wave" transform="translate(-25 -35)" />
+            <use href="#wave" transform="translate(-50 -70)" />
+            <use href="#wave" transform="translate(-75 -105)" />
+            <use href="#wave" transform="translate(-100 -140)" />
+            <use href="#wave" transform="translate(-125 -175)" />
+          </g>
+        </defs>
+        <use href="#field" />
+      </svg>
+      <svg class="field right" aria-hidden="true" viewBox="0 0 720 380" fill="none"><use href="#field" /></svg>
+      <article>
+        <h1>
+          <span class="name">CARE<i>3R</i><span class="punct">:</span></span> <span style="white-space: nowrap">Contact-Aware</span>
+          <span style="white-space: nowrap">Feed-Forward</span><br class="wide" />
+          <span style="white-space: nowrap">3D Reconstruction</span> for Surgical Endoscopy
+        </h1>
+        <div class="byline" role="list" aria-label="Authors">
+          <div class="row" role="presentation">
+            <span class="author" role="listitem">Beilei Cui</span> <span class="author" role="listitem">Yiming Huang</span>
+            <span class="author" role="listitem">Zhiwei Fang</span> <span class="author" role="listitem">Zhiqing Tang</span>
+          </div>
+          <div class="row" role="presentation">
+            <span class="author" role="listitem">Mingwu Su</span> <span class="author" role="listitem">Huxin Gao</span>
+            <span class="author" role="listitem">Guankun Wang</span> <span class="author" role="listitem">Changjing Liu</span>
+          </div>
+          <div class="row" role="presentation">
+            <span class="author" role="listitem">Liangjing Shao</span> <span class="author" role="listitem">Long Bai</span>
+            <span class="author" role="listitem">Hongliang Ren</span>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
