@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#07151f" />
     <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
     <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/CARE3R/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -47,10 +47,10 @@
         <div class="hero-art reveal delay-1">
           <div class="hero-corner label">MONOCULAR RGB <span>→</span> 3D</div>
           <div class="hero-input media-card">
-            <img src="assets/demo/input_context.png" alt="Monocular endoscopic input" /><span class="media-label">input frame</span>
+            <img src="/assets/CARE3R/demo/input_context.png" alt="Monocular endoscopic input" /><span class="media-label">input frame</span>
           </div>
           <div class="hero-output media-card">
-            <img src="assets/demo/care3r_context.png" alt="CARE3R reconstructed point cloud" /><span class="media-label green"
+            <img src="/assets/CARE3R/demo/care3r_context.png" alt="CARE3R reconstructed point cloud" /><span class="media-label green"
               >CARE3R reconstruction</span
             >
           </div>
@@ -133,7 +133,7 @@
             <div class="demo-panel frame-panel">
               <div class="panel-top"><span>INPUT FRAME</span><span id="frameId">frame 525</span></div>
               <div class="frame-stage">
-                <img id="demoInput" src="assets/demo/input_context.png" alt="Synchronized monocular input frame" />
+                <img id="demoInput" src="/assets/CARE3R/demo/input_context.png" alt="Synchronized monocular input frame" />
                 <div class="frame-crosshair" aria-hidden="true"></div>
                 <span class="frame-tag" id="stateTag">HOVER</span>
               </div>
@@ -239,10 +239,12 @@
         </div>
         <div class="dataset-grid reveal delay-1">
           <div class="dataset-images">
-            <div class="dataset-image"><img src="assets/demo/input_context.png" alt="Primary endoscopic view" /><span>primary view</span></div>
-            <div class="dataset-image"><img src="assets/demo/side_context.png" alt="Side view annotation" /><span>side view</span></div>
             <div class="dataset-image">
-              <img src="assets/demo/care3r_context.png" alt="Stereo reference and reconstruction" /><span>3D reference</span>
+              <img src="/assets/CARE3R/demo/input_context.png" alt="Primary endoscopic view" /><span>primary view</span>
+            </div>
+            <div class="dataset-image"><img src="/assets/CARE3R/demo/side_context.png" alt="Side view annotation" /><span>side view</span></div>
+            <div class="dataset-image">
+              <img src="/assets/CARE3R/demo/care3r_context.png" alt="Stereo reference and reconstruction" /><span>3D reference</span>
             </div>
           </div>
           <div class="dataset-facts">
@@ -303,7 +305,7 @@
           </div>
           <div class="radar-card">
             <div class="result-card-head"><span>CONVENTIONAL TASKS</span><span class="result-prompt">CARE3R</span></div>
-            <img src="assets/radar.png" alt="Radar chart of conventional geometry metrics" />
+            <img src="/assets/CARE3R/radar.png" alt="Radar chart of conventional geometry metrics" />
             <p>Depth · pose · reconstruction · segmentation</p>
           </div>
         </div>
@@ -316,7 +318,7 @@
         </div>
         <div class="gallery-grid reveal delay-1">
           <div class="gallery-card large">
-            <img src="assets/demo/input_context.png" alt="Input endoscopic frame" />
+            <img src="/assets/CARE3R/demo/input_context.png" alt="Input endoscopic frame" />
             <div>
               <span class="gallery-tag">INPUT</span>
               <h3>Monocular view</h3>
@@ -324,7 +326,7 @@
             </div>
           </div>
           <div class="gallery-card">
-            <img src="assets/demo/care3r_context.png" alt="CARE3R point cloud" />
+            <img src="/assets/CARE3R/demo/care3r_context.png" alt="CARE3R point cloud" />
             <div>
               <span class="gallery-tag green-tag">CARE3R</span>
               <h3>Contact-aware geometry</h3>
@@ -332,7 +334,7 @@
             </div>
           </div>
           <div class="gallery-card">
-            <img src="assets/demo/pi3_context.png" alt="Pi3 point cloud" />
+            <img src="/assets/CARE3R/demo/pi3_context.png" alt="Pi3 point cloud" />
             <div>
               <span class="gallery-tag orange-tag">BASELINE</span>
               <h3>Same frame, different gap</h3>
@@ -340,7 +342,7 @@
             </div>
           </div>
           <div class="gallery-card side-card">
-            <img src="assets/demo/side_context.png" alt="Side view of annotated interaction" />
+            <img src="/assets/CARE3R/demo/side_context.png" alt="Side view of annotated interaction" />
             <div>
               <span class="gallery-tag">REFERENCE</span>
               <h3>Verified interaction state</h3>
