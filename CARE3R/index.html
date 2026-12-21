@@ -3,205 +3,393 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7faf9" />
-    <title>CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      :root {
-        font-family: "Segoe UI", Inter, Arial, sans-serif;
-        color: #142d40;
-        background: #f7faf9;
-      }
-      body {
-        margin: 0;
-      }
-      main {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        place-items: center;
-        min-height: 100vh;
-        min-height: 100svh;
-        padding: clamp(48px, 11vh, 150px) 5vw;
-      }
-      main:before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(ellipse at top left, #d8eeea 0%, transparent 45%), radial-gradient(ellipse at bottom right, #e3ecf7 0%, transparent 48%);
-        z-index: -2;
-      }
-      .field {
-        position: absolute;
-        width: max(50%, 520px);
-        height: auto;
-        z-index: -1;
-        color: #348b83;
-        opacity: 0.32;
-        pointer-events: none;
-      }
-      .left {
-        left: -5%;
-        top: -2%;
-      }
-      .right {
-        bottom: -3%;
-        right: -5%;
-        transform: rotate(180deg);
-        color: #467999;
-      }
-      article {
-        text-align: center;
-        width: min(100%, 1080px);
-      }
-      h1 {
-        font-size: clamp(30px, 4.2vw, 56px);
-        line-height: 1.13;
-        letter-spacing: -0.038em;
-        font-weight: 650;
-        margin: 0 auto;
-        text-wrap: balance;
-      }
-      .name {
-        display: block;
-        font-size: clamp(65px, 8vw, 114px);
-        font-weight: 760;
-        line-height: 1;
-        letter-spacing: -0.055em;
-        margin: 0 0 30px;
-        color: #006d68;
-      }
-      .name i {
-        font-style: normal;
-        color: #1c435c;
-      }
-      .punct {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-      .byline {
-        font-size: clamp(17px, 1.48vw, 23px);
-        line-height: 1.65;
-        color: #263f50;
-        font-weight: 450;
-        margin: 0 auto;
-      }
-      .byline:before {
-        content: "";
-        display: block;
-        width: 68px;
-        height: 3px;
-        background: #299082;
-        border-radius: 2px;
-        margin: clamp(28px, 5vh, 54px) auto clamp(24px, 4vh, 40px);
-      }
-      .row {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 1px 1.8em;
-        margin: 5px 0;
-      }
-      .author {
-        white-space: nowrap;
-      }
-      @media (max-width: 740px) {
-        main {
-          padding: 64px 6vw;
-        }
-        .field {
-          width: 420px;
-          opacity: 0.23;
-        }
-        .left {
-          left: -75px;
-          top: -31px;
-        }
-        .right {
-          right: -75px;
-          bottom: -31px;
-        }
-        h1 {
-          font-size: clamp(25px, 7.35vw, 38px);
-        }
-        .name {
-          margin-bottom: 22px;
-        }
-        .wide {
-          display: none;
-        }
-        .row {
-          display: contents;
-        }
-        .byline {
-          display: flex;
-          justify-content: center;
-          gap: 5px 20px;
-          flex-wrap: wrap;
-          max-width: 352px;
-          font-size: 16px;
-        }
-        .byline:before {
-          width: 100%;
-          height: 2px;
-          background: linear-gradient(to right, transparent 42%, #299082 42% 58%, transparent 58%);
-          margin: 24px auto 18px;
-        }
-      }
-    </style>
+    <meta name="theme-color" content="#07151f" />
+    <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
+    <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main>
-      <svg class="field left" aria-hidden="true" viewBox="0 0 720 380" fill="none">
-        <defs>
-          <g id="wave" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-dasharray=".2 6">
-            <path id="ridge" d="M-12 238 C160 395 218 -58 421 38 S622 133 765 -85" />
-            <use href="#ridge" transform="translate(-5 -7)" />
-            <use href="#ridge" transform="translate(-10 -14)" />
-            <use href="#ridge" transform="translate(-15 -21)" />
-            <use href="#ridge" transform="translate(-20 -28)" />
-          </g>
-          <g id="field">
-            <use href="#wave" />
-            <use href="#wave" transform="translate(-25 -35)" />
-            <use href="#wave" transform="translate(-50 -70)" />
-            <use href="#wave" transform="translate(-75 -105)" />
-            <use href="#wave" transform="translate(-100 -140)" />
-            <use href="#wave" transform="translate(-125 -175)" />
-          </g>
-        </defs>
-        <use href="#field" />
-      </svg>
-      <svg class="field right" aria-hidden="true" viewBox="0 0 720 380" fill="none"><use href="#field" /></svg>
-      <article>
-        <h1>
-          <span class="name">CARE<i>3R</i><span class="punct">:</span></span> <span style="white-space: nowrap">Contact-Aware</span>
-          <span style="white-space: nowrap">Feed-Forward</span><br class="wide" />
-          <span style="white-space: nowrap">3D Reconstruction</span> for Surgical Endoscopy
-        </h1>
-        <div class="byline" role="list" aria-label="Authors">
-          <div class="row" role="presentation">
-            <span class="author" role="listitem">Beilei Cui</span> <span class="author" role="listitem">Yiming Huang</span>
-            <span class="author" role="listitem">Zhiwei Fang</span> <span class="author" role="listitem">Zhiqing Tang</span>
+    <div class="progress" id="progress"></div>
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="brand-mark">C<span>3</span>R</span><span>CARE3R</span></a>
+      <div class="nav-links">
+        <a href="#why">Why contact geometry</a>
+        <a href="#demo">Interactive demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#cite">Cite</a>
+      </div>
+      <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+    </nav>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse"></span> ICLR 2027 · Accepted</div>
+          <h1>Contact-aware<br /><em>3D reconstruction</em><br />for surgical endoscopy.</h1>
+          <p class="lead">
+            CARE3R reconstructs instrument–tissue geometry from <strong>monocular RGB video</strong>, helping a feed-forward model distinguish contact
+            from hover while preserving the complete 3D scene.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary disabled" href="#cite" aria-disabled="true">Paper <small>soon</small></a>
+            <a class="button ghost disabled" href="#cite" aria-disabled="true">Code <small>soon</small></a>
+            <a class="button ghost disabled" href="#dataset">Dataset <small>soon</small></a>
+            <button class="button ghost" id="copyBib">BibTeX <span>⧉</span></button>
           </div>
-          <div class="row" role="presentation">
-            <span class="author" role="listitem">Mingwu Su</span> <span class="author" role="listitem">Huxin Gao</span>
-            <span class="author" role="listitem">Guankun Wang</span> <span class="author" role="listitem">Changjing Liu</span>
+          <p class="authors">
+            <a href="#">Beilei Cui</a> · Yiming Huang · Zhiwei Fang · Zhiqing Tang · Mingwu Su · Huxin Gao · Guankun Wang · Changjing Liu · Liangjing
+            Shao · Long Bai · <a href="#">Hongliang Ren</a><sup>†</sup>
+          </p>
+          <p class="affiliation">The Chinese University of Hong Kong, Hong Kong SAR · Shenzhen Loop Area Institute, China<sup>†</sup></p>
+        </div>
+        <div class="hero-art reveal delay-1">
+          <div class="hero-corner label">MONOCULAR RGB <span>→</span> 3D</div>
+          <div class="hero-input media-card">
+            <img src="assets/demo/input_context.png" alt="Monocular endoscopic input" /><span class="media-label">input frame</span>
           </div>
-          <div class="row" role="presentation">
-            <span class="author" role="listitem">Liangjing Shao</span> <span class="author" role="listitem">Long Bai</span>
-            <span class="author" role="listitem">Hongliang Ren</span>
+          <div class="hero-output media-card">
+            <img src="assets/demo/care3r_context.png" alt="CARE3R reconstructed point cloud" /><span class="media-label green"
+              >CARE3R reconstruction</span
+            >
+          </div>
+          <div class="hero-gap">
+            <span class="gap-line"></span><span class="gap-dot"></span><strong>gap</strong><small>instrument ↔ tissue</small>
+          </div>
+          <div class="hero-orbit orbit-a"></div>
+          <div class="hero-orbit orbit-b"></div>
+        </div>
+      </section>
+
+      <section class="metrics section reveal">
+        <div class="metric"><strong>0.9489</strong><span>contact AUC</span><small>CARE3R · four validation clips</small></div>
+        <div class="metric accent">
+          <strong>+7.43<span class="unit"> pp</span></strong
+          ><span>over Pi3</span><small>0.9489 vs. 0.8746</small>
+        </div>
+        <div class="metric"><strong>8,241</strong><span>synchronized frames</span><small>14 clips · 9 sessions</small></div>
+        <div class="metric"><strong>1</strong><span>feed-forward pass</span><small>depth · pose · points · mask</small></div>
+      </section>
+
+      <section class="section narrative" id="why">
+        <div class="section-heading reveal">
+          <p class="kicker">THE LOCAL GEOMETRY GAP</p>
+          <h2>Dense depth can look right<br /><em>while contact looks wrong.</em></h2>
+          <p>
+            Whether a knife is touching tissue depends on a small relative distance around the tip. CARE3R makes that relationship an explicit
+            learning target.
+          </p>
+        </div>
+        <div class="why-grid reveal delay-1">
+          <div class="why-card">
+            <div class="why-number">01</div>
+            <div class="why-icon">◌</div>
+            <h3>Global geometry</h3>
+            <p>Conventional reconstruction losses average over the whole image. A few pixels around the tip contribute little to the total error.</p>
+            <div class="mini-depth"><span class="surface"></span><span class="blade"></span><span class="tiny-tip"></span></div>
+          </div>
+          <div class="why-arrow">+</div>
+          <div class="why-card active">
+            <div class="why-number">02</div>
+            <div class="why-icon">⌁</div>
+            <h3>Local relative geometry</h3>
+            <p>Contact-aware supervision follows the blade profile and the signed distance between the tip and nearby tissue.</p>
+            <div class="mini-depth contact">
+              <span class="surface"></span><span class="blade"></span><span class="tiny-tip"></span><span class="annulus"></span>
+            </div>
+          </div>
+          <div class="why-arrow">=</div>
+          <div class="why-card result-card">
+            <div class="why-number">03</div>
+            <div class="why-icon">✓</div>
+            <h3>Contact discrimination</h3>
+            <p>Hover keeps a visible gap as the instrument moves. Contact and hover become geometrically separable.</p>
+            <div class="state-pills"><span class="state contact-state">contact</span><span class="state hover-state">hover</span></div>
           </div>
         </div>
-      </article>
+      </section>
+
+      <section class="section demo-section" id="demo">
+        <div class="section-heading light reveal">
+          <p class="kicker">INTERACTIVE GAP EXPLORER</p>
+          <h2>Follow the gap<br /><em>through a monocular clip.</em></h2>
+          <p>
+            Scrub a validation clip, switch the reconstruction, and watch the signed instrument–tissue gap change with the video. Drag the point cloud
+            to orbit it.
+          </p>
+        </div>
+        <div class="demo-shell reveal delay-1">
+          <div class="demo-toolbar">
+            <div class="scene-tabs" role="tablist" aria-label="Demo clips">
+              <button class="scene-tab selected" data-scene="hover" role="tab">Longest hover <small>Clip 005</small></button>
+              <button class="scene-tab" data-scene="transition" role="tab">Contact transition <small>Clip 001</small></button>
+              <button class="scene-tab" data-scene="stereo" role="tab">Stereo session <small>Clip 012</small></button>
+              <button class="scene-tab" data-scene="ood" role="tab">Out-of-domain <small>Clip 011</small></button>
+            </div>
+            <div class="demo-note"><span class="live-dot"></span> web preview · paper-derived gap data</div>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-panel frame-panel">
+              <div class="panel-top"><span>INPUT FRAME</span><span id="frameId">frame 525</span></div>
+              <div class="frame-stage">
+                <img id="demoInput" src="assets/demo/input_context.png" alt="Synchronized monocular input frame" />
+                <div class="frame-crosshair" aria-hidden="true"></div>
+                <span class="frame-tag" id="stateTag">HOVER</span>
+              </div>
+              <div class="timeline-wrap">
+                <div class="timeline-control">
+                  <button id="playToggle" aria-label="Play clip">▶</button
+                  ><input id="timeline" type="range" min="0" max="79" value="28" aria-label="Clip timeline" />
+                </div>
+                <div class="timeline-labels"><span>start</span><span id="timeLabel">t = 28 / 80</span><span>end</span></div>
+              </div>
+              <div class="scene-caption" id="sceneCaption">
+                A sustained hover interval. CARE3R keeps a clear positive gap as the instrument moves.
+              </div>
+            </div>
+            <div class="demo-panel cloud-panel">
+              <div class="panel-top">
+                <span id="cloudTitle">CARE3R POINT MAP</span><span class="orbit-help" id="cloudSnapshot">nearest snapshot · drag to orbit</span>
+              </div>
+              <canvas id="cloudCanvas" aria-label="Interactive CARE3R point map preview"></canvas>
+              <div class="cloud-legend">
+                <span><i class="dot tissue-dot"></i> tissue</span><span><i class="dot blade-dot"></i> tip</span
+                ><span><i class="dash"></i> local gap</span>
+              </div>
+              <div class="cloud-badge"><span class="badge-label">CARE3R GAP</span><strong id="cloudGap">+13.8</strong><small>mm</small></div>
+            </div>
+            <div class="demo-panel chart-panel">
+              <div class="panel-top"><span>MODEL GAP · PER FRAME</span><span>mm</span></div>
+              <canvas id="gapChart" aria-label="Gap curves"></canvas>
+              <div class="chart-legend">
+                <button class="curve-key active" data-model="care"><i></i> CARE3R</button
+                ><button class="curve-key" data-model="pi3"><i></i> Pi3</button><button class="curve-key" data-model="dav3"><i></i> DAv3</button
+                ><button class="curve-key" data-model="fs"><i></i> FS reference</button>
+              </div>
+              <div class="chart-readout">
+                <div><span class="readout-label" id="curveReadoutLabel">CARE GAP</span><strong id="selectedGap">+13.8 mm</strong></div>
+                <div><span class="readout-label">annotation</span><strong class="readout-state" id="chartState">hover</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <span><b>gap = tissue depth − tip depth</b></span
+            ><span>Gap curves use sampled validation frames. The point cloud shows the nearest CARE3R snapshot.</span>
+          </div>
+        </div>
+        <div class="demo-score-strip reveal">
+          <span class="demo-score-label">FOUR-CLIP CONTACT AUC</span><span><b>CARE3R</b> <strong>0.9489</strong></span
+          ><span>Pi3 <strong>0.8746</strong></span
+          ><span>DAv3 <strong>0.7974</strong></span
+          ><span>DAv3 (FT) <strong>0.8231</strong></span
+          ><small>clip means · aggregate benchmark results</small>
+        </div>
+      </section>
+
+      <section class="section" id="method">
+        <div class="section-heading reveal">
+          <p class="kicker">METHOD</p>
+          <h2>One feed-forward model,<br /><em>four useful outputs.</em></h2>
+          <p>
+            CARE3R adds contact-aware geometric targets to a feed-forward reconstruction backbone. The input remains a monocular endoscopic RGB
+            sequence.
+          </p>
+        </div>
+        <div class="method-flow reveal delay-1">
+          <div class="method-node input-node">
+            <div class="node-art"><span class="camera-glyph">▣</span><span class="scan-line"></span></div>
+            <h3>Monocular RGB</h3>
+            <p>Endoscopic frames from one view</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="method-node supervision-node">
+            <div class="node-art triangle-art"><span class="tri tri-a"></span><span class="tri tri-b"></span><span class="tri tri-c"></span></div>
+            <h3>Contact-aware supervision</h3>
+            <p>Blade profile + tip clearance</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="outputs">
+            <div class="output-card"><span class="output-icon">◈</span><strong>Point maps</strong><small>metric-scale geometry</small></div>
+            <div class="output-card"><span class="output-icon">◉</span><strong>Depth & pose</strong><small>scene reconstruction</small></div>
+            <div class="output-card"><span class="output-icon">✦</span><strong>Instrument mask</strong><small>tip-aware segmentation</small></div>
+          </div>
+        </div>
+        <div class="formula-card reveal">
+          <div class="formula-mark">g</div>
+          <div>
+            <strong>signed tip–tissue gap</strong>
+            <p>
+              We measure the median tissue depth in a tip-centred annulus minus the median tip depth. Contact-aware training makes this local relative
+              geometry visible to the model.
+            </p>
+          </div>
+          <div class="formula">g = Z<sub>ring</sub> − Z<sub>tip</sub></div>
+        </div>
+      </section>
+
+      <section class="section dataset-section" id="dataset">
+        <div class="section-heading reveal">
+          <p class="kicker">ESD-CONTACT</p>
+          <h2>A benchmark for<br /><em>instrument–tissue geometry.</em></h2>
+          <p>
+            Synchronised endoscopic and side views make contact and hover visible from complementary perspectives. The benchmark is designed around
+            the geometry that surgeons inspect.
+          </p>
+        </div>
+        <div class="dataset-grid reveal delay-1">
+          <div class="dataset-images">
+            <div class="dataset-image"><img src="assets/demo/input_context.png" alt="Primary endoscopic view" /><span>primary view</span></div>
+            <div class="dataset-image"><img src="assets/demo/side_context.png" alt="Side view annotation" /><span>side view</span></div>
+            <div class="dataset-image">
+              <img src="assets/demo/care3r_context.png" alt="Stereo reference and reconstruction" /><span>3D reference</span>
+            </div>
+          </div>
+          <div class="dataset-facts">
+            <div class="fact"><strong>8,241</strong><span>synchronized frames</span></div>
+            <div class="fact"><strong>14</strong><span>clips · 9 sessions</span></div>
+            <div class="fact"><strong>845</strong><span>contact frames</span></div>
+            <div class="fact"><strong>1,964</strong><span>hover frames</span></div>
+            <div class="split-bar"><span class="train"></span><span class="valid"></span></div>
+            <div class="split-label">
+              <span><i class="train-dot"></i> 10 training clips · 5,385 frames</span
+              ><span><i class="valid-dot"></i> 4 validation clips · 2,856 frames</span>
+            </div>
+            <span class="text-link">Dataset download link · coming soon</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section results-section" id="results">
+        <div class="section-heading reveal">
+          <p class="kicker">RESULTS</p>
+          <h2>Better separation,<br /><em>competitive reconstruction.</em></h2>
+          <p>
+            CARE3R improves contact discrimination across in-domain and out-of-domain endoscopic clips while retaining the conventional outputs
+            expected from a 3D reconstruction model.
+          </p>
+        </div>
+        <div class="results-layout reveal delay-1">
+          <div class="auc-card">
+            <div class="result-card-head"><span>CONTACT AUC</span><span class="result-prompt">higher is better</span></div>
+            <div class="bars">
+              <div class="bar-row ours">
+                <span>CARE3R</span>
+                <div class="bar-track"><i style="width: 94.89%"></i></div>
+                <strong>0.9489</strong>
+              </div>
+              <div class="bar-row">
+                <span>Pi3</span>
+                <div class="bar-track"><i style="width: 87.46%"></i></div>
+                <strong>0.8746</strong>
+              </div>
+              <div class="bar-row">
+                <span>VGGT-Ω</span>
+                <div class="bar-track"><i style="width: 83.05%"></i></div>
+                <strong>0.8305</strong>
+              </div>
+              <div class="bar-row">
+                <span>DAv3 (FT)</span>
+                <div class="bar-track"><i style="width: 82.31%"></i></div>
+                <strong>0.8231</strong>
+              </div>
+              <div class="bar-row">
+                <span>DAv3</span>
+                <div class="bar-track"><i style="width: 79.74%"></i></div>
+                <strong>0.7974</strong>
+              </div>
+            </div>
+            <div class="result-foot">Four validation clips · clip means</div>
+          </div>
+          <div class="radar-card">
+            <div class="result-card-head"><span>CONVENTIONAL TASKS</span><span class="result-prompt">CARE3R</span></div>
+            <img src="assets/radar.png" alt="Radar chart of conventional geometry metrics" />
+            <p>Depth · pose · reconstruction · segmentation</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery-section">
+        <div class="section-heading reveal">
+          <p class="kicker">QUALITATIVE GALLERY</p>
+          <h2>See what the metrics<br /><em>look like in a frame.</em></h2>
+        </div>
+        <div class="gallery-grid reveal delay-1">
+          <div class="gallery-card large">
+            <img src="assets/demo/input_context.png" alt="Input endoscopic frame" />
+            <div>
+              <span class="gallery-tag">INPUT</span>
+              <h3>Monocular view</h3>
+              <p>The only input used at inference.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="assets/demo/care3r_context.png" alt="CARE3R point cloud" />
+            <div>
+              <span class="gallery-tag green-tag">CARE3R</span>
+              <h3>Contact-aware geometry</h3>
+              <p>Blade and tissue remain spatially legible.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="assets/demo/pi3_context.png" alt="Pi3 point cloud" />
+            <div>
+              <span class="gallery-tag orange-tag">BASELINE</span>
+              <h3>Same frame, different gap</h3>
+              <p>Local separation is compressed by a general 3D model.</p>
+            </div>
+          </div>
+          <div class="gallery-card side-card">
+            <img src="assets/demo/side_context.png" alt="Side view of annotated interaction" />
+            <div>
+              <span class="gallery-tag">REFERENCE</span>
+              <h3>Verified interaction state</h3>
+              <p>Side-view annotations provide the benchmark label.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section scope-section">
+        <div class="scope-box reveal">
+          <div class="scope-mark">i</div>
+          <div>
+            <p class="kicker">SCOPE</p>
+            <h2>A geometry benchmark for contact awareness.</h2>
+            <p>
+              The benchmark uses a shared annotated tip and instrument mask to isolate reconstruction quality. The signed gap measures local geometric
+              separation. It is not a force or pressure estimate.
+            </p>
+          </div>
+          <a class="button small ghost" href="#cite">Read the paper <span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="section cite-section" id="cite">
+        <div class="cite-content reveal">
+          <p class="kicker">CITATION</p>
+          <h2>Build on contact-aware geometry.</h2>
+          <div class="bib-box">
+            <button id="copyBib2" aria-label="Copy BibTeX">copy</button
+            ><code
+              >@inproceedings{cui2027care3r,<br />
+              title = {CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy},<br />
+              author = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Gao, Huxin and Wang, Guankun and Liu,
+              Changjing and Shao, Liangjing and Bai, Long and Ren, Hongliang},<br />
+              booktitle = {International Conference on Learning Representations},<br />
+              year = {2027}<br />}</code
+            >
+          </div>
+        </div>
+      </section>
     </main>
+    <footer>
+      <span class="brand-mark">C<span>3</span>R</span><span>CARE3R · Contact-aware 3D reconstruction for surgical endoscopy</span
+      ><span>ICLR 2027</span>
+    </footer>
+    <div class="toast" id="toast">BibTeX copied</div>
+    <script src="demo-data.js"></script>
+    <script src="pointmaps-data.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
