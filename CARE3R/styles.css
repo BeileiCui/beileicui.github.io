@@ -218,7 +218,8 @@ h2 em {
   margin: 25px 0 4px;
   max-width: 650px;
 }
-.authors a {
+.authors a,
+.authors .author-link {
   color: var(--teal-dark);
   font-weight: 700;
 }
