@@ -7,7 +7,7 @@
     <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
     <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
     <link rel="icon" href="/assets/CARE3R/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <div class="progress" id="progress"></div>
@@ -303,7 +303,349 @@
               ><span><i class="valid-dot"></i> 4 validation clips &middot; 2,856 frames</span>
             </div>
           </div>
-          <span class="text-link">Dataset download details will be added when the release is ready.</span>
+        </div>
+
+        <div id="benchmark">
+          <div class="measure-title">
+            <div>
+              <p class="kicker">CONTACT EVALUATION</p>
+              <h3>How far is the tip from the tissue?</h3>
+            </div>
+            <div class="example-select" role="group" aria-label="Annotated state">
+              <button type="button" data-measure="hover" aria-controls="measure-hover" aria-pressed="true">Hover</button>
+              <button type="button" data-measure="contact" aria-controls="measure-contact" aria-pressed="false">Contact</button>
+            </div>
+          </div>
+          <p class="bench-intro">
+            The model sees only monocular RGB. To evaluate its depth map, we use the same annotated tip and instrument mask for every method.
+          </p>
+          <div class="measure-box">
+            <div class="measure-bar">
+              <span>CARE3R · Clip 001</span><label><input type="checkbox" id="sampleOverlay" checked /> Show samples</label>
+            </div>
+            <div id="measure-hover" class="measure-example">
+              <div class="measure-steps">
+                <figure>
+                  <div>
+                    <img
+                      src="/assets/CARE3R/benchmark/hover-tip.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Annotated knife tip with the magnified region outlined in white."
+                    />
+                  </div>
+                  <figcaption><span>01</span> Locate the tip</figcaption>
+                </figure>
+                <figure>
+                  <div>
+                    <img src="/assets/CARE3R/benchmark/hover-crop.webp" width="576" height="432" loading="lazy" alt="Magnified tip region." /><img
+                      src="/assets/CARE3R/benchmark/hover-ring.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Orange tip samples and teal tissue samples. The instrument is excluded from the ring."
+                    />
+                  </div>
+                  <figcaption><span>02</span> Sample the ring</figcaption>
+                </figure>
+                <figure>
+                  <div>
+                    <img
+                      src="/assets/CARE3R/benchmark/hover-map.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="CARE3R predicted depth in the same crop."
+                    /><img
+                      src="/assets/CARE3R/benchmark/hover-depth.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Sampling regions on the depth map. Blue is closer and red is farther away."
+                    />
+                  </div>
+                  <figcaption><span>03</span> Read the depths</figcaption>
+                </figure>
+                <figure>
+                  <div>
+                    <img
+                      src="/assets/CARE3R/benchmark/hover-side.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Synchronized side view showing hover."
+                    /><strong>Hover</strong>
+                  </div>
+                  <figcaption><span>04</span> Check the side view</figcaption>
+                </figure>
+              </div>
+              <div class="gap-equation" aria-label="Measured gap from CARE3R">
+                <span><i></i> Tissue median <b>31.34 mm</b></span>
+                <span>−</span><span><i></i> Tip median <b>19.83 mm</b></span> <span>=</span><span>Axial gap <b>+11.51 mm</b></span>
+              </div>
+            </div>
+            <div id="measure-contact" class="measure-example" hidden>
+              <div class="measure-steps">
+                <figure>
+                  <div>
+                    <img
+                      src="/assets/CARE3R/benchmark/contact-tip.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Annotated knife tip with the magnified region outlined in white."
+                    />
+                  </div>
+                  <figcaption><span>01</span> Locate the tip</figcaption>
+                </figure>
+                <figure>
+                  <div>
+                    <img src="/assets/CARE3R/benchmark/contact-crop.webp" width="576" height="432" loading="lazy" alt="Magnified tip region." /><img
+                      src="/assets/CARE3R/benchmark/contact-ring.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Orange tip samples and teal tissue samples. The instrument is excluded from the ring."
+                    />
+                  </div>
+                  <figcaption><span>02</span> Sample the ring</figcaption>
+                </figure>
+                <figure>
+                  <div>
+                    <img
+                      src="/assets/CARE3R/benchmark/contact-map.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="CARE3R predicted depth in the same crop."
+                    /><img
+                      src="/assets/CARE3R/benchmark/contact-depth.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Sampling regions on the depth map. Blue is closer and red is farther away."
+                    />
+                  </div>
+                  <figcaption><span>03</span> Read the depths</figcaption>
+                </figure>
+                <figure>
+                  <div>
+                    <img
+                      src="/assets/CARE3R/benchmark/contact-side.webp"
+                      width="576"
+                      height="432"
+                      loading="lazy"
+                      alt="Synchronized side view showing contact."
+                    /><strong>Contact</strong>
+                  </div>
+                  <figcaption><span>04</span> Check the side view</figcaption>
+                </figure>
+              </div>
+              <div class="gap-equation" aria-label="Measured gap from CARE3R">
+                <span><i></i> Tissue median <b>25.96 mm</b></span>
+                <span>−</span><span><i></i> Tip median <b>25.81 mm</b></span> <span>=</span><span>Axial gap <b>+0.15 mm</b></span>
+              </div>
+            </div>
+            <p>
+              We sample the tip in a <b>7 × 7</b> pixel window and tissue in a ring with radii of <b>3% to 5%</b> of the shorter image dimension. We
+              remove instrument and ignored pixels from the ring. A smaller gap suggests contact.
+            </p>
+          </div>
+        </div>
+        <div id="benchmark-results">
+          <div class="measure-title">
+            <div>
+              <p class="kicker">TABLE 1 · ESD-CONTACT</p>
+              <h3>Contact discrimination across camera domains</h3>
+            </div>
+            <a class="csv-link" href="/assets/CARE3R/benchmark/ESD-Contact-Table-1.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="bench-intro">
+            Three validation clips use the training endoscope. The fourth uses a different endoscope. CARE3R achieves the highest contact AUC in both
+            domains.
+          </p>
+          <div class="domain-select" role="group" aria-label="Camera domain">
+            <button data-domain="all" aria-pressed="true">All clips</button><button data-domain="in" aria-pressed="false">In-domain</button
+            ><button data-domain="out" aria-pressed="false">Out-of-domain</button>
+          </div>
+          <div class="bench-table" data-domain="all">
+            <table aria-label="Table 1. ESD-Contact results on four validation clips. Higher is better in every column.">
+              <thead>
+                <tr>
+                  <th rowspan="2" scope="col">Method</th>
+                  <th colspan="3" scope="colgroup">All clips</th>
+                  <th colspan="4" scope="colgroup">In-domain</th>
+                  <th colspan="3" scope="colgroup">Out-of-domain</th>
+                </tr>
+                <tr>
+                  <th scope="col">AUC</th>
+                  <th scope="col">AP</th>
+                  <th scope="col">bAcc</th>
+                  <th scope="col">AUC</th>
+                  <th scope="col">AP</th>
+                  <th scope="col">bAcc</th>
+                  <th scope="col">ρ</th>
+                  <th scope="col">AUC</th>
+                  <th scope="col">AP</th>
+                  <th scope="col">bAcc</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Endo3R</th>
+                  <td>0.5499</td>
+                  <td>0.337</td>
+                  <td>0.532</td>
+                  <td>0.5455</td>
+                  <td>0.243</td>
+                  <td>0.500</td>
+                  <td>0.113</td>
+                  <td>0.5632</td>
+                  <td>0.620</td>
+                  <td>0.542</td>
+                </tr>
+                <tr>
+                  <th scope="row">DUSt3R+GA</th>
+                  <td>0.5784</td>
+                  <td>0.385</td>
+                  <td>0.567</td>
+                  <td>0.5235</td>
+                  <td>0.258</td>
+                  <td>0.534</td>
+                  <td>0.118</td>
+                  <td>0.7430</td>
+                  <td>0.765</td>
+                  <td>0.694</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fast3R</th>
+                  <td>0.6993</td>
+                  <td>0.398</td>
+                  <td>0.536</td>
+                  <td>0.6754</td>
+                  <td>0.282</td>
+                  <td>0.609</td>
+                  <td>0.468</td>
+                  <td>0.7709</td>
+                  <td>0.746</td>
+                  <td>0.543</td>
+                </tr>
+                <tr>
+                  <th scope="row">VGGT</th>
+                  <td>0.7712</td>
+                  <td>0.494</td>
+                  <td>0.572</td>
+                  <td>0.7830</td>
+                  <td>0.415</td>
+                  <td>0.717</td>
+                  <td>0.586</td>
+                  <td>0.7357</td>
+                  <td>0.732</td>
+                  <td>0.498</td>
+                </tr>
+                <tr>
+                  <th scope="row">DAv3</th>
+                  <td>0.7974</td>
+                  <td>0.547</td>
+                  <td>0.674</td>
+                  <td>0.7766</td>
+                  <td>0.445</td>
+                  <td>0.704</td>
+                  <td>0.466</td>
+                  <td><span class="rank-second">0.8599</span></td>
+                  <td><span class="rank-third">0.854</span></td>
+                  <td><span class="rank-second">0.722</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">DAv3 (FT)</th>
+                  <td>0.8231</td>
+                  <td>0.565</td>
+                  <td>0.649</td>
+                  <td>0.8214</td>
+                  <td>0.465</td>
+                  <td>0.717</td>
+                  <td>0.631</td>
+                  <td>0.8282</td>
+                  <td><span class="rank-second">0.868</span></td>
+                  <td>0.652</td>
+                </tr>
+                <tr>
+                  <th scope="row">VGGT-Ω</th>
+                  <td><span class="rank-third">0.8306</span></td>
+                  <td><span class="rank-third">0.590</span></td>
+                  <td><span class="rank-second">0.698</span></td>
+                  <td><span class="rank-third">0.8302</span></td>
+                  <td><span class="rank-third">0.511</span></td>
+                  <td><span class="rank-third">0.746</span></td>
+                  <td><span class="rank-third">0.637</span></td>
+                  <td><span class="rank-third">0.8316</span></td>
+                  <td>0.826</td>
+                  <td><span class="rank-third">0.709</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Pi3</th>
+                  <td><span class="rank-second">0.8746</span></td>
+                  <td><span class="rank-second">0.665</span></td>
+                  <td><span class="rank-third">0.674</span></td>
+                  <td><span class="rank-second">0.8919</span></td>
+                  <td><span class="rank-second">0.624</span></td>
+                  <td><span class="rank-best">0.782</span></td>
+                  <td><span class="rank-second">0.741</span></td>
+                  <td>0.8226</td>
+                  <td>0.788</td>
+                  <td>0.613</td>
+                </tr>
+                <tr>
+                  <th scope="row">CARE3R</th>
+                  <td><span class="rank-best">0.9489</span></td>
+                  <td><span class="rank-best">0.881</span></td>
+                  <td><span class="rank-best">0.777</span></td>
+                  <td><span class="rank-best">0.9639</span></td>
+                  <td><span class="rank-best">0.875</span></td>
+                  <td><span class="rank-second">0.763</span></td>
+                  <td><span class="rank-best">0.859</span></td>
+                  <td><span class="rank-best">0.9041</span></td>
+                  <td><span class="rank-best">0.902</span></td>
+                  <td><span class="rank-best">0.791</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="bench-key">
+              <span class="rank-best">Best</span><span class="rank-second">Second</span><span class="rank-third">Third</span
+              ><span>Higher is better · Ranked before rounding</span>
+            </div>
+          </div>
+          <p class="bench-notes">
+            We average ROC–AUC and average precision (AP) across clips and pool frames for balanced accuracy (bAcc). Spearman’s ρ measures agreement
+            with the FoundationStereo reference on the three in-domain clips.
+          </p>
+          <div class="bench-invite">
+            <div>
+              <h3>Evaluate your model on ESD-Contact</h3>
+              <p>We welcome any method that predicts depth from monocular RGB. Dataset and evaluation code coming soon.</p>
+            </div>
+            <button type="button" id="guideButton" aria-expanded="false" aria-controls="evaluationGuide">
+              Evaluation guide <span aria-hidden="true">↓</span>
+            </button>
+            <div id="evaluationGuide" hidden>
+              <ol>
+                <li>
+                  <b>Predict depth.</b> Process the four validation clips in consecutive eight-frame windows, including the shorter final window. Use
+                  only the primary RGB stream.
+                </li>
+                <li>
+                  <b>Measure the gap.</b> Align depth per frame to the FoundationStereo tissue median for Clips 001, 005 and 012. Keep native scale
+                  for Clip 011. Subtract the tip median from the tissue median shown above.
+                </li>
+                <li>
+                  <b>Compare predictions.</b> Use the negative gap as the contact score. Compute ROC–AUC and AP per clip using the contact and hover
+                  labels, then average the four scores for each metric. Exclude near-contact frames from this binary comparison.
+                </li>
+              </ol>
+              <a href="#demo">Explore the predictions in the interactive demo ↑</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -450,8 +792,8 @@
               </div>
               <div class="bar-row">
                 <span>VGGT-Ω</span>
-                <div class="bar-track"><i style="width: 83.05%"></i></div>
-                <strong>0.8305</strong>
+                <div class="bar-track"><i style="width: 83.06%"></i></div>
+                <strong>0.8306</strong>
               </div>
               <div class="bar-row">
                 <span>DAv3 (FT)</span>
@@ -617,6 +959,6 @@
       ><span>ICLR 2027</span>
     </footer>
     <div class="toast" id="toast">BibTeX copied</div>
-    <script type="module" src="app.js?v=4"></script>
+    <script type="module" src="app.js?v=5"></script>
   </body>
 </html>

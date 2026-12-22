@@ -39,6 +39,7 @@ function init() {
   $$(".reveal").forEach((el) => observer.observe(el));
   bindDemo();
   bindFilms();
+  bindBenchmark();
   const target = $("#outputs");
   const observer3d = new IntersectionObserver(
     (entries) => {
@@ -121,4 +122,35 @@ function bindFilms() {
       { threshold: 0.12 }
     ).observe(film);
   }
+}
+
+function bindBenchmark() {
+  function group(selector, select) {
+    const buttons = $$(selector);
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((item) => item.setAttribute("aria-pressed", item === button));
+        select(button);
+      });
+    });
+  }
+  group("button[data-measure]", (button) => {
+    $$(".measure-example").forEach((example) => {
+      example.hidden = example.id !== button.getAttribute("aria-controls");
+    });
+  });
+  group("button[data-domain]", (button) => {
+    $(".bench-table").dataset.domain = button.dataset.domain;
+  });
+  const overlay = $("#sampleOverlay");
+  const showSamples = () => $(".measure-box").classList.toggle("samples-hidden", !overlay.checked);
+  overlay.addEventListener("change", showSamples);
+  showSamples();
+  const guide = $("#evaluationGuide");
+  const btn = $("#guideButton");
+  btn.addEventListener("click", () => {
+    guide.hidden = !guide.hidden;
+    btn.setAttribute("aria-expanded", !guide.hidden);
+    if (!guide.hidden) guide.scrollIntoView({ block: "nearest" });
+  });
 }
