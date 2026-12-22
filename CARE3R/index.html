@@ -26,39 +26,46 @@
     <main id="top">
       <section class="hero section">
         <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="pulse"></span> ICLR 2027 · Accepted</div>
-          <h1>Contact-aware<br /><em>3D reconstruction</em><br />for surgical endoscopy.</h1>
-          <p class="lead">
-            CARE3R reconstructs instrument–tissue geometry from <strong>monocular RGB video</strong>, helping a feed-forward model distinguish contact
-            from hover while preserving the complete 3D scene.
+          <div class="eyebrow"><span class="pulse"></span> ICLR 2027 &middot; Accepted</div>
+          <h1>CARE3R</h1>
+          <p class="hero-paper-title">Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</p>
+          <p class="authors">
+            <span class="author-link">Beilei Cui</span> &middot; Yiming Huang &middot; Zhiwei Fang &middot; Zhiqing Tang &middot; Mingwu Su &middot;
+            Huxin Gao &middot; Guankun Wang &middot; Changjing Liu &middot; Liangjing Shao &middot; Long Bai &middot;
+            <span class="author-link">Hongliang Ren</span><sup>&dagger;</sup>
+          </p>
+          <p class="affiliation">
+            The Chinese University of Hong Kong, Hong Kong SAR &middot; Shenzhen Loop Area Institute, China<sup>&dagger;</sup>
           </p>
           <div class="hero-actions">
             <a class="button primary disabled" href="#cite" aria-disabled="true">Paper <small>soon</small></a>
             <a class="button ghost disabled" href="#cite" aria-disabled="true">Code <small>soon</small></a>
             <a class="button ghost disabled" href="#dataset">Dataset <small>soon</small></a>
-            <button class="button ghost" id="copyBib">BibTeX <span>⧉</span></button>
+            <button class="button ghost" id="copyBib">BibTeX <span>&#8599;</span></button>
           </div>
-          <p class="authors">
-            <span class="author-link">Beilei Cui</span> · Yiming Huang · Zhiwei Fang · Zhiqing Tang · Mingwu Su · Huxin Gao · Guankun Wang · Changjing
-            Liu · Liangjing Shao · Long Bai · <span class="author-link">Hongliang Ren</span><sup>†</sup>
+          <p class="hero-summary">
+            A feed-forward model reconstructs full 3D geometry from monocular endoscopy while preserving the local instrument-tissue gap.
           </p>
-          <p class="affiliation">The Chinese University of Hong Kong, Hong Kong SAR · Shenzhen Loop Area Institute, China<sup>†</sup></p>
         </div>
-        <div class="hero-art reveal delay-1">
-          <div class="hero-corner label">MONOCULAR RGB <span>→</span> 3D</div>
-          <div class="hero-input media-card">
-            <img src="/assets/CARE3R/demo/input_context.png" alt="Monocular endoscopic input" /><span class="media-label">input frame</span>
+        <div class="hero-video reveal delay-1" role="group" aria-label="CARE3R project overview video preview">
+          <div class="hero-video-screen">
+            <div class="hero-video-shot input-shot">
+              <img src="/assets/CARE3R/demo/input_context.png" alt="Monocular surgical endoscopy input frame" />
+              <span class="video-shot-label">MONOCULAR RGB INPUT</span>
+            </div>
+            <div class="hero-video-bridge" aria-hidden="true"><span>&rarr;</span><small>CARE3R</small></div>
+            <div class="hero-video-shot output-shot">
+              <img src="/assets/CARE3R/demo/care3r_context.png" alt="CARE3R reconstructed instrument and tissue geometry" />
+              <span class="video-shot-label">CONTACT-AWARE 3D</span>
+            </div>
+            <div class="video-status">
+              <span class="video-play-mark">&#9654;</span><span>Project overview video<br /><b>in preparation</b></span>
+            </div>
+            <div class="video-progress-preview" aria-hidden="true"><span></span></div>
           </div>
-          <div class="hero-output media-card">
-            <img src="/assets/CARE3R/demo/care3r_context.png" alt="CARE3R reconstructed point cloud" /><span class="media-label green"
-              >CARE3R reconstruction</span
-            >
+          <div class="hero-video-caption">
+            <span>CARE3R AT A GLANCE</span><span>MONOCULAR VIDEO &middot; 3D RECONSTRUCTION &middot; CONTACT GEOMETRY</span>
           </div>
-          <div class="hero-gap">
-            <span class="gap-line"></span><span class="gap-dot"></span><strong>gap</strong><small>instrument ↔ tissue</small>
-          </div>
-          <div class="hero-orbit orbit-a"></div>
-          <div class="hero-orbit orbit-b"></div>
         </div>
       </section>
 
