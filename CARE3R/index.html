@@ -7,7 +7,7 @@
     <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
     <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
     <link rel="icon" href="/assets/CARE3R/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <div class="progress" id="progress"></div>
@@ -18,6 +18,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#dataset">ESD-Contact</a>
         <a href="#method">Method</a>
+        <a href="#outputs">Outputs</a>
         <a href="#results">Results</a>
         <a href="#cite">Cite</a>
       </div>
@@ -47,50 +48,26 @@
             <a class="button ghost disabled" href="#dataset" aria-disabled="true">Dataset <small>soon</small></a>
             <button class="button ghost" id="copyBib">BibTeX <span>&#8599;</span></button>
           </div>
-          <p class="hero-summary">
-            CARE3R reconstructs 3D geometry from monocular endoscopic video and preserves the gap between the instrument tip and tissue.
-          </p>
-        </div>
-        <div class="hero-video reveal delay-1" id="video" role="group" aria-label="CARE3R project overview video">
-          <div class="hero-video-screen">
-            <video
-              class="hero-overview-video"
-              controls
-              muted
-              autoplay
-              loop
-              playsinline
-              preload="metadata"
-              poster="/assets/CARE3R/project-overview-poster.png?v=2"
-              aria-label="CARE3R overview covering the ESD-Contact dataset, contact-aware supervision, and benchmark results"
-            >
-              <source src="/assets/CARE3R/project-overview.mp4?v=2" type="video/mp4" />
-              <a href="/assets/CARE3R/project-overview.mp4?v=2">Watch the CARE3R overview (MP4)</a>
-            </video>
-          </div>
-          <div class="hero-video-caption">
-            <span>ESD-CONTACT &middot; CARE3R &middot; RESULTS</span
-            ><a href="/assets/CARE3R/project-overview.mp4?v=2" download="CARE3R.mp4">Download video &nbsp; &darr; &nbsp; MP4 &middot; 1:00</a>
-          </div>
-          <p class="hero-video-note">The grasping forceps is hidden in the 3D views to make the knife–tissue gap easier to see.</p>
         </div>
       </section>
 
       <section class="section demo-section" id="demo">
-        <div class="section-heading light reveal">
-          <p class="kicker">INTERACTIVE 3D COMPARISON</p>
-          <h2>See the gap<br /><em>from the same viewpoint.</em></h2>
+        <div class="demo-intro">
+          <div>
+            <p class="kicker">INTERACTIVE 3D COMPARISON</p>
+            <h2>Is the knife <em>touching tissue?</em></h2>
+          </div>
           <p>
-            Compare the three reconstructions against the synchronized side view. Drag any point cloud to rotate them together. Scrub the timeline to
-            see when the knife touches the tissue and when it lifts.
+            CARE3R better captures the <strong>relative geometry between the instrument and tissue</strong>, often overlooked in surgical 3D
+            reconstruction. Compare each prediction with the synchronized side view.
           </p>
         </div>
-        <div class="demo-shell reveal delay-1" id="demoShell">
+        <div class="demo-shell" id="demoShell">
           <div class="demo-toolbar">
             <div class="scene-tabs" role="group" aria-label="Validation examples">
-              <button class="scene-tab selected" data-scene="hover" aria-pressed="true">Sustained hover <small>Clip 012</small></button>
+              <button class="scene-tab selected" data-scene="hover" aria-pressed="true">Sustained hover I <small>Clip 012</small></button>
               <button class="scene-tab" data-scene="transition" aria-pressed="false">Contact and lift <small>Clip 001</small></button>
-              <button class="scene-tab" data-scene="second" aria-pressed="false">Hover in another clip <small>Clip 005</small></button>
+              <button class="scene-tab" data-scene="second" aria-pressed="false">Sustained hover II <small>Clip 005</small></button>
             </div>
             <div class="view-buttons" role="group" aria-label="Shared camera">
               <button type="button" class="demo-button" id="viewFront">Camera view</button>
@@ -102,17 +79,19 @@
           <div class="compare-grid">
             <div class="compare-views">
               <div class="demo-panel compare-input">
-                <div class="panel-top"><span>Monocular input</span></div>
+                <div class="panel-top observation"><span>Monocular RGB</span><small>Input</small></div>
                 <div class="compare-stage">
-                  <img id="demoInputPoster" src="/assets/CARE3R/demo/v3/hover-input.webp" alt="Primary endoscopic view" />
+                  <img id="demoInputPoster" src="/assets/CARE3R/demo/v4/hover-input.webp" alt="Primary endoscopic view" />
                   <canvas id="demoPrimary" width="480" height="480" aria-label="Synchronized primary endoscopic view" hidden></canvas>
                   <span id="demoTip" class="compare-tip" hidden></span>
                 </div>
               </div>
               <div class="demo-panel compare-input">
-                <div class="panel-top"><span>Side view</span><strong id="stateTag" class="compare-state">Hover</strong></div>
+                <div class="panel-top observation">
+                  <span>Side view</span><small>Ground truth</small><strong id="stateTag" class="compare-state">…</strong>
+                </div>
                 <div class="compare-stage">
-                  <img id="demoSidePoster" src="/assets/CARE3R/demo/v3/hover-side.webp" alt="Synchronized side camera view" />
+                  <img id="demoSidePoster" src="/assets/CARE3R/demo/v4/hover-side.webp" alt="Synchronized side camera view" />
                   <canvas id="demoSide" width="480" height="480" aria-label="Synchronized side camera view" hidden></canvas>
                   <span id="demoSideTip" class="compare-tip" hidden></span>
                 </div>
@@ -120,25 +99,31 @@
             </div>
             <div class="compare-models">
               <div class="demo-panel cloud-panel compare-model" data-compare="care">
-                <div class="panel-top"><span>CARE3R</span><strong data-gap="care">…</strong></div>
+                <div class="panel-top observation">
+                  <span>CARE3R</span><small data-gap="care">…</small><strong class="compare-state" data-prediction="care">…</strong>
+                </div>
                 <div class="compare-stage">
-                  <img class="cloud-poster" src="/assets/CARE3R/demo/v3/hover-care.webp" alt="CARE3R point cloud" />
+                  <img class="cloud-poster" src="/assets/CARE3R/demo/v4/hover-care.webp" alt="CARE3R point cloud" />
                   <canvas tabindex="0" aria-label="CARE3R point cloud. Use the arrow keys to rotate all three views." hidden></canvas>
                   <canvas class="gap-overlay" aria-hidden="true" hidden></canvas>
                 </div>
               </div>
               <div class="demo-panel cloud-panel compare-model" data-compare="pi3">
-                <div class="panel-top"><span>Pi3</span><strong data-gap="pi3">…</strong></div>
+                <div class="panel-top observation">
+                  <span>Pi3</span><small data-gap="pi3">…</small><strong class="compare-state" data-prediction="pi3">…</strong>
+                </div>
                 <div class="compare-stage">
-                  <img class="cloud-poster" src="/assets/CARE3R/demo/v3/hover-pi3.webp" alt="Pi3 point cloud" />
+                  <img class="cloud-poster" src="/assets/CARE3R/demo/v4/hover-pi3.webp" alt="Pi3 point cloud" />
                   <canvas tabindex="0" aria-label="Pi3 point cloud. Use the arrow keys to rotate all three views." hidden></canvas>
                   <canvas class="gap-overlay" aria-hidden="true" hidden></canvas>
                 </div>
               </div>
               <div class="demo-panel cloud-panel compare-model" data-compare="dav3">
-                <div class="panel-top"><span>DAv3</span><strong data-gap="dav3">…</strong></div>
+                <div class="panel-top observation">
+                  <span>DAv3</span><small data-gap="dav3">…</small><strong class="compare-state" data-prediction="dav3">…</strong>
+                </div>
                 <div class="compare-stage">
-                  <img class="cloud-poster" src="/assets/CARE3R/demo/v3/hover-dav3.webp" alt="DAv3 point cloud" />
+                  <img class="cloud-poster" src="/assets/CARE3R/demo/v4/hover-dav3.webp" alt="DAv3 point cloud" />
                   <canvas tabindex="0" aria-label="DAv3 point cloud. Use the arrow keys to rotate all three views." hidden></canvas>
                   <canvas class="gap-overlay" aria-hidden="true" hidden></canvas>
                 </div>
@@ -146,6 +131,9 @@
             </div>
             <video id="demoInput" class="compare-media" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           </div>
+          <p class="demo-hint">
+            Drag any point cloud to rotate all three. Scrub the timeline to follow the tip as the knife touches the tissue and lifts away.
+          </p>
           <div class="compare-controls">
             <button type="button" class="demo-button demo-play" id="playToggle" disabled>Play</button>
             <input id="timeline" type="range" min="0" max="1" value="0" aria-label="Frame timeline" disabled />
@@ -171,14 +159,14 @@
               <span><i class="dot tissue-dot"></i> Local tissue depth</span>
               <span><i class="dash"></i> Axial gap</span>
             </div>
-            <p id="sceneCaption">The side view shows the knife hovering above the tissue.</p>
+            <p id="sceneCaption"></p>
             <p>
-              The grasping forceps is hidden in the point clouds to make the knife–tissue gap easier to see. The RGB crop and gap measurements are
-              unchanged by this display mask.
+              The side view shows the annotated state, including near contact during transitions. We apply the same in-domain rule from Table 1 to
+              each model’s predicted gap to distinguish contact from hover.
             </p>
             <p>
-              Playback starts at half speed. Both cameras and all three models show the same retained observation. Gap = local tissue depth −
-              knife-tip depth.
+              The gap is local tissue depth minus knife-tip depth. We hide the grasping forceps in the point clouds to make the tip easier to see.
+              Playback starts at half speed.
             </p>
             <p id="demoStatus" class="compare-status" role="status"></p>
           </div>
@@ -292,6 +280,8 @@
           <a href="/assets/CARE3R/esdcontact_overview.png" target="_blank" rel="noopener" aria-label="Open full-size ESD-Contact overview figure">
             <img
               src="/assets/CARE3R/esdcontact_overview.png"
+              width="2420"
+              height="1149"
               alt="ESD-Contact data curation pipeline, synchronized endoscopic and side-view observations, annotations, and monocular contact benchmark."
               loading="lazy"
               decoding="async"
@@ -336,6 +326,8 @@
           >
             <img
               src="/assets/CARE3R/care3r_method_overview.png"
+              width="2450"
+              height="1351"
               alt="CARE3R training and inference overview. Synchronized stereo and side-view annotations supervise contact-aware geometry during training. Monocular RGB is the inference input. The model predicts depth, point maps, camera pose, and instrument segmentation."
               loading="lazy"
               decoding="async"
@@ -364,6 +356,71 @@
             <span>03</span>
             <h3>Four outputs</h3>
             <p>From a single RGB stream, CARE3R predicts metric depth, point maps, camera poses, and an instrument mask in one pass.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section outputs-section" id="outputs">
+        <div class="section-heading reveal">
+          <p class="kicker">MODEL OUTPUTS</p>
+          <h2>Eight views, <em>one 3D scene.</em></h2>
+          <p>
+            CARE3R reconstructs the scene and estimates camera poses, metric depth and instrument masks from a monocular sequence. Select a view to
+            locate its camera in the reconstruction.
+          </p>
+        </div>
+        <div class="outputs-viewer">
+          <div class="orbit-card">
+            <div class="orbit-title">
+              <h3>3D reconstruction &amp; camera poses</h3>
+              <button class="demo-button" type="button" id="resetOrbit">Reset</button>
+            </div>
+            <div class="orbit-stage">
+              <img
+                id="orbitPoster"
+                loading="lazy"
+                width="850"
+                height="600"
+                src="/assets/CARE3R/demo/v4/reconstruction.webp"
+                alt="CARE3R reconstruction with eight predicted camera poses"
+              />
+              <canvas hidden id="orbitCloud" tabindex="0" aria-label="Drag or use the arrow keys to orbit the reconstructed SCARED scene"></canvas>
+              <canvas hidden id="orbitCameras" aria-hidden="true"></canvas>
+            </div>
+            <div class="orbit-foot">
+              <span><i></i> Selected camera</span><span id="orbitHelp">Drag to rotate</span>
+            </div>
+          </div>
+          <div class="output-controls">
+            <div class="view-caption">
+              <h3>Camera view <span id="viewIndex">02</span></h3>
+              <span>SCARED · D6 / K4</span>
+            </div>
+            <div class="view-choices" role="group" aria-label="Select camera view">
+              <button type="button" data-view="1" aria-pressed="false" aria-label="View 1">01</button>
+              <button type="button" data-view="2" aria-pressed="true" aria-label="View 2">02</button>
+              <button type="button" data-view="3" aria-pressed="false" aria-label="View 3">03</button>
+              <button type="button" data-view="4" aria-pressed="false" aria-label="View 4">04</button>
+              <button type="button" data-view="5" aria-pressed="false" aria-label="View 5">05</button>
+              <button type="button" data-view="6" aria-pressed="false" aria-label="View 6">06</button>
+              <button type="button" data-view="7" aria-pressed="false" aria-label="View 7">07</button>
+              <button type="button" data-view="8" aria-pressed="false" aria-label="View 8">08</button>
+            </div>
+            <div class="three-outputs">
+              <a href="/assets/CARE3R/demo/v4/outputs-2.webp" target="_blank" rel="noopener" id="outputLink">
+                <img
+                  src="/assets/CARE3R/demo/v4/outputs-2.webp"
+                  id="outputStrip"
+                  loading="lazy"
+                  width="1200"
+                  height="320"
+                  alt="View 2. Monocular RGB, predicted depth and instrument segmentation"
+                />
+              </a>
+              <div class="output-legend"><span>Input</span><span>Depth</span><span>Segmentation</span></div>
+            </div>
+            <div class="depth-key"><span>41 mm</span><i></i><span>111 mm</span></div>
+            <p>The depth colors use a common scale across views. Orange highlights the predicted instrument mask.</p>
           </div>
         </div>
       </section>
@@ -420,109 +477,106 @@
       <section class="section gallery-section" id="qualitative">
         <div class="section-heading reveal">
           <p class="kicker">QUALITATIVE RESULTS</p>
-          <h2>Same frame, <em>different reconstructions.</em></h2>
-          <p>The side view shows the knife hovering. The point clouds show how each method reconstructs the same frame.</p>
+          <h2>Follow the tip <em>across methods.</em></h2>
+          <p>
+            Each row shows one sequence, with the same frame and virtual camera across all six reconstructions. Orange marks the tip and teal marks
+            the local tissue depth.
+          </p>
         </div>
-        <figure class="qualitative-figure reveal delay-1">
-          <div class="qualitative-scroll" tabindex="0" aria-label="Horizontal qualitative comparison">
-            <div class="qualitative-row">
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-input.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-input.webp"
-                    alt="Monocular input of the hover example"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>Monocular input</span>
-              </div>
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-side.webp" target="_blank" rel="noopener">
-                  <img src="/assets/CARE3R/demo/v3/gallery-side.webp" alt="Side view of the hover example" width="440" height="440" loading="lazy" />
-                </a>
-                <span>Side view</span>
-              </div>
-              <div class="qualitative-ours">
-                <a href="/assets/CARE3R/demo/v3/gallery-care.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-care.webp"
-                    alt="CARE3R rendering of the knife and tissue"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>CARE3R</span>
-              </div>
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-pi3.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-pi3.webp"
-                    alt="Pi3 rendering of the knife and tissue"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>Pi3</span>
-              </div>
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-vggt.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-vggt.webp"
-                    alt="VGGT-Ω rendering of the knife and tissue"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>VGGT-Ω</span>
-              </div>
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-dav3.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-dav3.webp"
-                    alt="DAv3 rendering of the knife and tissue"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>DAv3</span>
-              </div>
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-dav3-ft.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-dav3-ft.webp"
-                    alt="DAv3 (FT) rendering of the knife and tissue"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>DAv3 (FT)</span>
-              </div>
-              <div>
-                <a href="/assets/CARE3R/demo/v3/gallery-endo3r.webp" target="_blank" rel="noopener">
-                  <img
-                    src="/assets/CARE3R/demo/v3/gallery-endo3r.webp"
-                    alt="Endo3R rendering of the knife and tissue"
-                    width="440"
-                    height="440"
-                    loading="lazy"
-                  />
-                </a>
-                <span>Endo3R</span>
+        <p class="film-hint">Swipe across a row to compare all six methods.</p>
+        <div class="film-list">
+          <figure class="result-film" data-film="lift">
+            <figcaption>
+              <h3>Contact and lift</h3>
+              <span>Clip 001</span>
+            </figcaption>
+            <div class="film-scroll" tabindex="0" role="group" aria-label="Clip 001 method comparison">
+              <div class="film-strip">
+                <div class="film-labels">
+                  <span>Monocular RGB</span><span>Side view</span><strong>CARE3R</strong><span>Pi3</span><span>VGGT-Ω</span><span>DAv3</span
+                  ><span>DAv3 (FT)</span><span>Endo3R</span>
+                </div>
+                <video
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1920"
+                  height="240"
+                  poster="/assets/CARE3R/demo/v4/lift.webp"
+                  aria-label="Clip 001, contact and lift, with six synchronized reconstructions"
+                  data-src="/assets/CARE3R/demo/v4/lift.mp4"
+                ></video>
               </div>
             </div>
-          </div>
-          <figcaption>
-            Clip 005 · Hover. The reconstructions share a virtual camera. The grasping forceps is hidden in the 3D views. Orange marks the knife tip
-            and teal marks local tissue depth.
-          </figcaption>
-        </figure>
+            <div class="film-controls">
+              <button type="button" aria-label="Play clip 001">Play</button>
+              <input aria-label="Scrub clip 001" type="range" min="0" max="51" step="1" value="0" />
+              <output>1 / 52</output>
+            </div>
+          </figure>
+          <figure class="result-film" data-film="clearance">
+            <figcaption>
+              <h3>Sustained hover</h3>
+              <span>Clip 005</span>
+            </figcaption>
+            <div class="film-scroll" tabindex="0" role="group" aria-label="Clip 005 method comparison">
+              <div class="film-strip">
+                <div class="film-labels">
+                  <span>Monocular RGB</span><span>Side view</span><strong>CARE3R</strong><span>Pi3</span><span>VGGT-Ω</span><span>DAv3</span
+                  ><span>DAv3 (FT)</span><span>Endo3R</span>
+                </div>
+                <video
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1920"
+                  height="240"
+                  poster="/assets/CARE3R/demo/v4/clearance.webp"
+                  aria-label="Clip 005, sustained hover, with six synchronized reconstructions"
+                  data-src="/assets/CARE3R/demo/v4/clearance.mp4"
+                ></video>
+              </div>
+            </div>
+            <div class="film-controls">
+              <button type="button" aria-label="Play clip 005">Play</button>
+              <input aria-label="Scrub clip 005" type="range" min="0" max="43" step="1" value="0" />
+              <output>1 / 44</output>
+            </div>
+          </figure>
+          <figure class="result-film" data-film="approach">
+            <figcaption>
+              <h3>Approach and contact</h3>
+              <span>Clip 012</span>
+            </figcaption>
+            <div class="film-scroll" tabindex="0" role="group" aria-label="Clip 012 method comparison">
+              <div class="film-strip">
+                <div class="film-labels">
+                  <span>Monocular RGB</span><span>Side view</span><strong>CARE3R</strong><span>Pi3</span><span>VGGT-Ω</span><span>DAv3</span
+                  ><span>DAv3 (FT)</span><span>Endo3R</span>
+                </div>
+                <video
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  width="1920"
+                  height="240"
+                  poster="/assets/CARE3R/demo/v4/approach.webp"
+                  aria-label="Clip 012, approach and contact, with six synchronized reconstructions"
+                  data-src="/assets/CARE3R/demo/v4/approach.mp4"
+                ></video>
+              </div>
+            </div>
+            <div class="film-controls">
+              <button type="button" aria-label="Play clip 012">Play</button>
+              <input aria-label="Scrub clip 012" type="range" min="0" max="51" step="1" value="0" />
+              <output>1 / 52</output>
+            </div>
+          </figure>
+        </div>
+        <p class="film-note">The side view is a synchronized reference. The 3D views omit the grasping forceps for clarity.</p>
       </section>
 
       <section class="section scope-section">
@@ -563,6 +617,6 @@
       ><span>ICLR 2027</span>
     </footer>
     <div class="toast" id="toast">BibTeX copied</div>
-    <script type="module" src="app.js?v=3"></script>
+    <script type="module" src="app.js?v=4"></script>
   </body>
 </html>

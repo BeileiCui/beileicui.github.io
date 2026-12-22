@@ -7,8 +7,12 @@ const captions = {
   transition: "Follow the knife through its approach, contact, and lift in Clip 001. The annotation comes from the synchronized side view.",
   second: "This example follows hover in Clip 005 as the geometry around the knife tip changes.",
 };
-const path = "/assets/CARE3R/demo/v3/";
-const signed = (v) => (v > 0 ? "+" : "") + v.toFixed(1) + " mm";
+const path = "/assets/CARE3R/demo/v4/";
+const signed = (v) => {
+  const precision = Math.abs(v - 0.5) < 0.005 ? 3 : 2;
+  if (Math.abs(v) < 0.005) return "0.00 mm";
+  return (v > 0 ? "+" : "") + v.toFixed(precision) + " mm";
+};
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 function waitForVideo(video, event) {
@@ -48,6 +52,7 @@ export function bindDemo() {
   const tabs = $$("[data-scene]");
   const speed = $("#demoSpeed");
   const cache = new Map();
+  let playFromStart = true;
   let scene,
     clouds,
     index = -1,
@@ -130,9 +135,12 @@ export function bindDemo() {
     index = frame;
     const r = scene.rows[index];
     video.dataset.frame = r.frame;
-    const state = r.state === 2 ? "Contact" : r.state === 1 ? "Near contact" : "Hover";
-    $("#stateTag").textContent = state;
-    $("#stateTag").dataset.state = r.state;
+    function showState(badge, state) {
+      badge.textContent = ["Hover", "Near contact", "Contact"][state];
+      badge.closest(".observation").dataset.state = state;
+    }
+    showState($("#stateTag"), r.state);
+    for (const key of modelKeys) showState($("[data-prediction=" + key + "]"), r.states[key]);
     $("#timeLabel").textContent = "Frame " + (index + 1) + " / " + scene.rows.length;
     timeline.value = index;
     timeline.setAttribute("aria-valuetext", "Frame " + (index + 1) + " of " + scene.rows.length);
@@ -197,6 +205,7 @@ export function bindDemo() {
     if (name === selected && loaded) return;
     const req = ++change;
     loaded = false;
+    playFromStart = true;
     index = -1;
     selected = name;
     scene = null;
@@ -211,7 +220,8 @@ export function bindDemo() {
     $("#sceneCaption").textContent = captions[name];
     $("#timeLabel").textContent = "Loading clip…";
     $("#fsReadout").textContent = "FS reference";
-    for (const v of $$("[data-gap]")) v.textContent = "…";
+    for (const v of $$("[data-gap], .compare-state")) v.textContent = "…";
+    for (const header of $$(".observation")) delete header.dataset.state;
     chart.getContext("2d").clearRect(0, 0, chart.width, chart.height);
     tabs.forEach((btn) => {
       const selectedTab = btn.dataset.scene === name;
@@ -279,6 +289,7 @@ export function bindDemo() {
   function seek(n) {
     if (!loaded) return;
     video.pause();
+    playFromStart = false;
     video.currentTime = (n + 0.25) / scene.fps;
   }
 
@@ -295,7 +306,8 @@ export function bindDemo() {
       video.pause();
       return;
     }
-    if (video.ended || index === scene.poster || index === scene.rows.length - 1) video.currentTime = 0;
+    if (video.ended || playFromStart || index === scene.rows.length - 1) video.currentTime = 0;
+    playFromStart = false;
     try {
       await video.play();
     } catch {
@@ -304,13 +316,13 @@ export function bindDemo() {
   });
   video.addEventListener("play", () => {
     setPlayback(true);
-    document.querySelector(".hero-overview-video")?.pause();
     halt();
     sync();
   });
   video.addEventListener("pause", () => {
     setPlayback(false);
     halt();
+    if (loaded && !video.seeking) present(at(video.currentTime, false), true);
   });
   video.addEventListener("ended", () => {
     if (scene) present(scene.rows.length - 1);
