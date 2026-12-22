@@ -2168,3 +2168,204 @@ footer .brand-mark {
     grid-template-columns: 1fr;
   }
 }
+
+/* Synchronized comparison, placed directly under the overview. */
+.hero-video-note {
+  color: #6c858a;
+  margin: 8px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#demo .demo-toolbar {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#demo .scene-tab {
+  flex: 0 1 auto;
+}
+.view-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.demo-button {
+  border: 1px solid #426269;
+  background: #15313a;
+  color: #e2f0f0;
+  border-radius: 6px;
+  font: 500 11px var(--mono);
+  padding: 7px 9px;
+  cursor: pointer;
+}
+.demo-button:hover {
+  background: #20474d;
+}
+.demo-button.icon {
+  font-size: 14px;
+  min-width: 30px;
+}
+#demoSpeed[aria-pressed="true"] {
+  background: #245156;
+  color: #b6fff2;
+  border-color: #74bdad;
+}
+.demo-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 14px;
+}
+.compare-grid .panel-top {
+  height: auto;
+  min-height: 38px;
+  color: #c5d9dc;
+  font: 600 11px var(--mono);
+  letter-spacing: 0;
+  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.compare-grid .panel-top strong {
+  color: #d1e3e5;
+}
+.compare-grid [data-compare="care"] .panel-top {
+  color: #97efe0;
+  background: #143c40;
+}
+.compare-grid [data-compare="care"] .panel-top strong {
+  color: #97efe0;
+}
+.compare-grid .compare-state {
+  font-size: 10px;
+  color: #9be9d9;
+}
+.compare-grid .compare-state[data-state="2"] {
+  color: #ffb282;
+}
+.compare-grid .compare-state[data-state="1"] {
+  color: #f7cc72;
+}
+.compare-stage {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #0a1922;
+}
+.compare-stage video,
+.compare-stage img,
+.compare-stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.compare-stage [hidden],
+.compare-notes .compare-status:empty {
+  display: none;
+}
+.compare-stage .gap-overlay {
+  pointer-events: none;
+  background: transparent;
+}
+.compare-tip {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #ff9c67;
+  box-shadow: 0 0 0 1px #0a1922;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.compare-controls {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.compare-controls input {
+  min-width: 0;
+  flex: 1;
+  accent-color: #7de0ce;
+}
+.compare-frame {
+  min-width: 100px;
+  color: #b9d3d8;
+  white-space: nowrap;
+  text-align: right;
+  font: 11px var(--mono);
+}
+.demo-play {
+  min-width: 58px;
+  color: #9be9d9;
+}
+.compare-chart {
+  margin: 0 14px;
+  border: 1px solid #284651;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0d2631;
+}
+.compare-chart .panel-top {
+  color: #b8cfd3;
+  font-size: 10px;
+}
+.compare-chart canvas {
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+.compare-chart .curve-key {
+  cursor: auto;
+  font-size: 10px;
+}
+.compare-notes {
+  padding: 10px 14px 15px;
+  color: #9eb8be;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.compare-notes p {
+  margin: 5px 0 0;
+}
+.compare-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font: 10px var(--mono);
+  color: #d3e4e5;
+  padding-bottom: 3px;
+}
+.compare-key .dash {
+  border-color: #ffd4ab;
+}
+.compare-status {
+  color: #f7cc72;
+}
+@media (max-width: 700px) {
+  .compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #demo .demo-toolbar {
+    align-items: flex-start;
+  }
+  .compare-chart canvas {
+    height: 105px;
+  }
+}
+@media (max-width: 400px) {
+  .compare-grid .panel-top {
+    padding: 7px;
+    font-size: 10px;
+  }
+  #demo .scene-tab {
+    font-size: 10px;
+  }
+}
