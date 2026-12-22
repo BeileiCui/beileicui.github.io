@@ -14,9 +14,10 @@
     <nav class="nav">
       <a class="brand" href="#top"><span class="brand-mark">C<span>3</span>R</span><span>CARE3R</span></a>
       <div class="nav-links">
-        <a href="#why">Why contact geometry</a>
-        <a href="#demo">Interactive demo</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#dataset">ESD-Contact</a>
         <a href="#method">Method</a>
+        <a href="#demo">Interactive demo</a>
         <a href="#results">Results</a>
         <a href="#cite">Cite</a>
       </div>
@@ -26,46 +27,96 @@
     <main id="top">
       <section class="hero section">
         <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="pulse"></span> ICLR 2027 &middot; Accepted</div>
           <h1>CARE3R</h1>
           <p class="hero-paper-title">Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</p>
           <p class="authors">
-            <span class="author-link">Beilei Cui</span> &middot; Yiming Huang &middot; Zhiwei Fang &middot; Zhiqing Tang &middot; Mingwu Su &middot;
-            Huxin Gao &middot; Guankun Wang &middot; Changjing Liu &middot; Liangjing Shao &middot; Long Bai &middot;
-            <span class="author-link">Hongliang Ren</span><sup>&dagger;</sup>
+            <span class="author-link">Beilei Cui<sup>1</sup></span> &middot; <span>Yiming Huang<sup>1</sup></span> &middot;
+            <span>Zhiwei Fang<sup>1</sup></span> &middot; <span>Zhiqing Tang<sup>1</sup></span> &middot; <span>Mingwu Su<sup>1</sup></span> &middot;
+            <span>Huxin Gao<sup>1</sup></span> &middot; <span>Guankun Wang<sup>1</sup></span> &middot; <span>Changjing Liu<sup>1</sup></span> &middot;
+            <span>Liangjing Shao<sup>1</sup></span> &middot; <span>Long Bai<sup>1</sup></span> &middot;
+            <span class="author-link">Hongliang Ren<sup>1,2,*</sup></span>
           </p>
           <p class="affiliation">
-            The Chinese University of Hong Kong, Hong Kong SAR &middot; Shenzhen Loop Area Institute, China<sup>&dagger;</sup>
+            <span><sup>1</sup>The Chinese University of Hong Kong, Hong Kong SAR</span> <span><sup>2</sup>Shenzhen Loop Area Institute, China</span>
           </p>
+          <p class="correspondence"><sup>*</sup>Corresponding author</p>
+          <p class="venue-badge">ICLR 2027</p>
           <div class="hero-actions">
             <a class="button primary disabled" href="#cite" aria-disabled="true">Paper <small>soon</small></a>
             <a class="button ghost disabled" href="#cite" aria-disabled="true">Code <small>soon</small></a>
-            <a class="button ghost disabled" href="#dataset">Dataset <small>soon</small></a>
+            <a class="button ghost disabled" href="#dataset" aria-disabled="true">Dataset <small>soon</small></a>
             <button class="button ghost" id="copyBib">BibTeX <span>&#8599;</span></button>
           </div>
           <p class="hero-summary">
-            A feed-forward model reconstructs full 3D geometry from monocular endoscopy while preserving the local instrument-tissue gap.
+            CARE3R reconstructs 3D geometry from monocular endoscopic video and preserves the gap between the instrument tip and tissue.
           </p>
         </div>
-        <div class="hero-video reveal delay-1" role="group" aria-label="CARE3R project overview video preview">
+        <div class="hero-video reveal delay-1" id="video" role="group" aria-label="CARE3R project overview video">
           <div class="hero-video-screen">
-            <div class="hero-video-shot input-shot">
-              <img src="/assets/CARE3R/demo/input_context.png" alt="Monocular surgical endoscopy input frame" />
-              <span class="video-shot-label">MONOCULAR RGB INPUT</span>
-            </div>
-            <div class="hero-video-bridge" aria-hidden="true"><span>&rarr;</span><small>CARE3R</small></div>
-            <div class="hero-video-shot output-shot">
-              <img src="/assets/CARE3R/demo/care3r_context.png" alt="CARE3R reconstructed instrument and tissue geometry" />
-              <span class="video-shot-label">CONTACT-AWARE 3D</span>
-            </div>
-            <div class="video-status">
-              <span class="video-play-mark">&#9654;</span><span>Project overview video<br /><b>in preparation</b></span>
-            </div>
-            <div class="video-progress-preview" aria-hidden="true"><span></span></div>
+            <video
+              class="hero-overview-video"
+              controls
+              muted
+              autoplay
+              loop
+              playsinline
+              preload="metadata"
+              poster="/assets/CARE3R/project-overview-poster.png"
+              aria-label="CARE3R overview covering the ESD-Contact dataset, contact-aware supervision, and benchmark results"
+            >
+              <source src="/assets/CARE3R/project-overview.mp4" type="video/mp4" />
+              <a href="/assets/CARE3R/project-overview.mp4">Watch the CARE3R overview (MP4)</a>
+            </video>
           </div>
           <div class="hero-video-caption">
-            <span>CARE3R AT A GLANCE</span><span>MONOCULAR VIDEO &middot; 3D RECONSTRUCTION &middot; CONTACT GEOMETRY</span>
+            <span>ESD-CONTACT &middot; CARE3R &middot; RESULTS</span
+            ><a href="/assets/CARE3R/project-overview.mp4" download="CARE3R.mp4">Download video &nbsp; &darr; &nbsp; MP4 &middot; 1:00</a>
           </div>
+        </div>
+      </section>
+
+      <section class="contribution-rail section" aria-label="CARE3R project contributions">
+        <a class="contribution-card dataset-path" href="#dataset">
+          <span class="contribution-index">01 &middot; DATASET AND BENCHMARK</span>
+          <strong>ESD-Contact</strong>
+          <span class="contribution-copy">Synchronized endoscopic and side views with verified contact and hover labels.</span>
+          <span class="contribution-link">Explore the dataset <b>&rarr;</b></span>
+        </a>
+        <a class="contribution-card model-path" href="#method">
+          <span class="contribution-index">02 &middot; FEED-FORWARD MODEL</span>
+          <strong>CARE3R</strong>
+          <span class="contribution-copy">Contact-aware metric 3D reconstruction from monocular endoscopic RGB.</span>
+          <span class="contribution-link">Explore the method <b>&rarr;</b></span>
+        </a>
+      </section>
+
+      <section class="section abstract-section" id="abstract">
+        <div class="abstract-heading">
+          <p class="kicker">ABSTRACT</p>
+          <h2>Why local geometry<br /><em>matters for contact.</em></h2>
+        </div>
+        <div class="abstract-copy">
+          <p>
+            Three-dimensional reconstruction from endoscopic video supports surgical planning, intraoperative navigation, augmented visualization, and
+            robotic assistance. Yet a reconstruction can be accurate pixel by pixel and still place the instrument tip at the wrong distance from the
+            tissue. Three variants trained with different forms of instrument supervision have nearly identical depth, pose, and reconstruction
+            scores, including similar tissue depth errors on the stereo validation clips. Yet their contact AUCs range from 0.86 to 0.95. Fine-tuning
+            the prediction heads of Depth Anything 3 reduces its C3VD depth error sevenfold, with contact AUC increasing by only 2.6 percentage
+            points, from 79.7% to 82.3%.
+          </p>
+          <p>
+            To study this discrepancy, we first introduce ESD-Contact, a multimodal dataset of ex-vivo endoscopic submucosal dissection (ESD) with
+            synchronized endoscopic and side views, verified contact and hover labels, and resistance recordings for a subset of clips. The benchmark
+            evaluates contact discrimination from geometry reconstructed using monocular RGB. We then propose Contact-Aware Supervision (CAS), which
+            uses a stereo depth profile to supervise blade shape and a triangle construction based on the side view to supervise perpendicular tip
+            clearance. Trained with CAS on public and in-house data, CARE3R predicts metric-scale depth, pointmaps, camera poses, and instrument
+            segmentation in one feed-forward pass.
+          </p>
+          <p>
+            On the ESD-Contact validation clips, CARE3R achieves a mean contact AUC of 0.949, compared with 0.875 for the strongest of eight
+            baselines, while remaining competitive on conventional depth, pose, reconstruction, and segmentation benchmarks. The project page is
+            available at <a class="abstract-project-link" href="https://beileicui.github.io/CARE3R/">https://beileicui.github.io/CARE3R/</a>.
+          </p>
         </div>
       </section>
 
@@ -117,13 +168,102 @@
         </div>
       </section>
 
+      <section class="section dataset-section" id="dataset">
+        <div class="section-heading reveal">
+          <p class="kicker">DATASET AND BENCHMARK</p>
+          <h2>ESD-Contact<br /><em>Paired views, verified contact labels.</em></h2>
+          <p>
+            A side camera shows whether the blade touches the tissue during ex-vivo endoscopic submucosal dissection. We use these synchronized views
+            to verify contact and hover labels. The benchmark measures how well a model distinguishes the two states from monocular endoscopic video.
+          </p>
+        </div>
+        <figure class="research-figure reveal delay-1">
+          <a href="/assets/CARE3R/esdcontact_overview.png" target="_blank" rel="noopener" aria-label="Open full-size ESD-Contact overview figure">
+            <img
+              src="/assets/CARE3R/esdcontact_overview.png"
+              alt="ESD-Contact data curation pipeline, synchronized endoscopic and side-view observations, annotations, and monocular contact benchmark."
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>
+            <b>ESD-Contact data and benchmark.</b> Synchronized observations support interaction labels and local geometric annotations. The contact
+            benchmark evaluates geometry reconstructed from primary-view RGB.
+          </figcaption>
+        </figure>
+        <div class="dataset-summary-grid reveal delay-1">
+          <div class="dataset-stat"><strong>8,241</strong><span>retained frames</span></div>
+          <div class="dataset-stat"><strong>14</strong><span>clips across 9 sessions</span></div>
+          <div class="dataset-stat"><strong>13 + 1</strong><span>stereo and monocular clips</span></div>
+          <div class="dataset-split">
+            <div class="split-bar"><span class="train"></span><span class="valid"></span></div>
+            <div class="split-label">
+              <span><i class="train-dot"></i> 10 training clips &middot; 5,385 frames</span
+              ><span><i class="valid-dot"></i> 4 validation clips &middot; 2,856 frames</span>
+            </div>
+          </div>
+          <span class="text-link">Dataset download details will be added when the release is ready.</span>
+        </div>
+      </section>
+
+      <section class="section method-section" id="method">
+        <div class="section-heading reveal">
+          <p class="kicker">MODEL AND SUPERVISION</p>
+          <h2>Contact-aware learning,<br /><em>monocular inference.</em></h2>
+          <p>
+            Contact-Aware Supervision uses stereo depth profiles to supervise blade shape and side-view geometry to supervise perpendicular tip
+            clearance. At inference, CARE3R takes only monocular RGB and predicts metric depth, point maps, camera poses, and instrument segmentation
+            in one feed-forward pass.
+          </p>
+        </div>
+        <figure class="research-figure method-figure reveal delay-1">
+          <a
+            href="/assets/CARE3R/care3r_method_overview.png"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full-size CARE3R method overview figure"
+          >
+            <img
+              src="/assets/CARE3R/care3r_method_overview.png"
+              alt="CARE3R training and inference overview. Synchronized stereo and side-view annotations supervise contact-aware geometry during training. Monocular RGB is the inference input. The model predicts depth, point maps, camera pose, and instrument segmentation."
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>
+            <b>CARE3R method overview.</b> Stereo and side-view information supply training supervision. Inference uses the primary-view RGB sequence
+            alone.
+          </figcaption>
+        </figure>
+        <div class="method-principles reveal delay-1">
+          <div>
+            <span>01</span>
+            <h3>Blade profile</h3>
+            <p>A stereo depth profile along the blade guides the predicted shape from the shaft to the tip.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Tip clearance</h3>
+            <p>
+              For contact, the tip lies on the local tissue plane. For hover, a triangle constructed from the side view sets the perpendicular
+              clearance.
+            </p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Four outputs</h3>
+            <p>From a single RGB stream, CARE3R predicts metric depth, point maps, camera poses, and an instrument mask in one pass.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section demo-section" id="demo">
         <div class="section-heading light reveal">
           <p class="kicker">INTERACTIVE GAP EXPLORER</p>
           <h2>Follow the gap<br /><em>through a monocular clip.</em></h2>
           <p>
-            Scrub a validation clip, switch the reconstruction, and watch the signed instrument–tissue gap change with the video. Drag the point cloud
-            to orbit it.
+            Scrub a validation clip to follow the signed instrument–tissue gap. Select a model to highlight its curve and drag the CARE3R point cloud
+            to rotate it.
           </p>
         </div>
         <div class="demo-shell reveal delay-1">
@@ -191,81 +331,6 @@
           ><span>DAv3 <strong>0.7974</strong></span
           ><span>DAv3 (FT) <strong>0.8231</strong></span
           ><small>clip means · aggregate benchmark results</small>
-        </div>
-      </section>
-
-      <section class="section" id="method">
-        <div class="section-heading reveal">
-          <p class="kicker">METHOD</p>
-          <h2>One feed-forward model,<br /><em>four useful outputs.</em></h2>
-          <p>
-            CARE3R adds contact-aware geometric targets to a feed-forward reconstruction backbone. The input remains a monocular endoscopic RGB
-            sequence.
-          </p>
-        </div>
-        <div class="method-flow reveal delay-1">
-          <div class="method-node input-node">
-            <div class="node-art"><span class="camera-glyph">▣</span><span class="scan-line"></span></div>
-            <h3>Monocular RGB</h3>
-            <p>Endoscopic frames from one view</p>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="method-node supervision-node">
-            <div class="node-art triangle-art"><span class="tri tri-a"></span><span class="tri tri-b"></span><span class="tri tri-c"></span></div>
-            <h3>Contact-aware supervision</h3>
-            <p>Blade profile + tip clearance</p>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="outputs">
-            <div class="output-card"><span class="output-icon">◈</span><strong>Point maps</strong><small>metric-scale geometry</small></div>
-            <div class="output-card"><span class="output-icon">◉</span><strong>Depth & pose</strong><small>scene reconstruction</small></div>
-            <div class="output-card"><span class="output-icon">✦</span><strong>Instrument mask</strong><small>tip-aware segmentation</small></div>
-          </div>
-        </div>
-        <div class="formula-card reveal">
-          <div class="formula-mark">g</div>
-          <div>
-            <strong>signed tip–tissue gap</strong>
-            <p>
-              We measure the median tissue depth in a tip-centred annulus minus the median tip depth. Contact-aware training makes this local relative
-              geometry visible to the model.
-            </p>
-          </div>
-          <div class="formula">g = Z<sub>ring</sub> − Z<sub>tip</sub></div>
-        </div>
-      </section>
-
-      <section class="section dataset-section" id="dataset">
-        <div class="section-heading reveal">
-          <p class="kicker">ESD-CONTACT</p>
-          <h2>A benchmark for<br /><em>instrument–tissue geometry.</em></h2>
-          <p>
-            Synchronised endoscopic and side views make contact and hover visible from complementary perspectives. The benchmark is designed around
-            the geometry that surgeons inspect.
-          </p>
-        </div>
-        <div class="dataset-grid reveal delay-1">
-          <div class="dataset-images">
-            <div class="dataset-image">
-              <img src="/assets/CARE3R/demo/input_context.png" alt="Primary endoscopic view" /><span>primary view</span>
-            </div>
-            <div class="dataset-image"><img src="/assets/CARE3R/demo/side_context.png" alt="Side view annotation" /><span>side view</span></div>
-            <div class="dataset-image">
-              <img src="/assets/CARE3R/demo/care3r_context.png" alt="Stereo reference and reconstruction" /><span>3D reference</span>
-            </div>
-          </div>
-          <div class="dataset-facts">
-            <div class="fact"><strong>8,241</strong><span>synchronized frames</span></div>
-            <div class="fact"><strong>14</strong><span>clips · 9 sessions</span></div>
-            <div class="fact"><strong>845</strong><span>contact frames</span></div>
-            <div class="fact"><strong>1,964</strong><span>hover frames</span></div>
-            <div class="split-bar"><span class="train"></span><span class="valid"></span></div>
-            <div class="split-label">
-              <span><i class="train-dot"></i> 10 training clips · 5,385 frames</span
-              ><span><i class="valid-dot"></i> 4 validation clips · 2,856 frames</span>
-            </div>
-            <span class="text-link">Dataset download link · coming soon</span>
-          </div>
         </div>
       </section>
 
@@ -366,11 +431,11 @@
             <p class="kicker">SCOPE</p>
             <h2>A geometry benchmark for contact awareness.</h2>
             <p>
-              The benchmark uses a shared annotated tip and instrument mask to isolate reconstruction quality. The signed gap measures local geometric
-              separation. It is not a force or pressure estimate.
+              We compare models using the same annotated tip and instrument mask. The axial gap is the median tissue depth in a ring around the tip,
+              excluding the instrument, minus the tip depth.
             </p>
           </div>
-          <a class="button small ghost" href="#cite">Read the paper <span>↗</span></a>
+          <a class="button small ghost" href="#cite">Cite the paper <span>↗</span></a>
         </div>
       </section>
 
