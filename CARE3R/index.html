@@ -7,17 +7,17 @@
     <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
     <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
     <link rel="icon" href="/assets/CARE3R/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <div class="progress" id="progress"></div>
     <nav class="nav">
       <a class="brand" href="#top"><span class="brand-mark">C<span>3</span>R</span><span>CARE3R</span></a>
       <div class="nav-links">
+        <a href="#demo">Interactive demo</a>
         <a href="#abstract">Abstract</a>
         <a href="#dataset">ESD-Contact</a>
         <a href="#method">Method</a>
-        <a href="#demo">Interactive demo</a>
         <a href="#results">Results</a>
         <a href="#cite">Cite</a>
       </div>
@@ -61,17 +61,127 @@
               loop
               playsinline
               preload="metadata"
-              poster="/assets/CARE3R/project-overview-poster.png"
+              poster="/assets/CARE3R/project-overview-poster.png?v=2"
               aria-label="CARE3R overview covering the ESD-Contact dataset, contact-aware supervision, and benchmark results"
             >
-              <source src="/assets/CARE3R/project-overview.mp4" type="video/mp4" />
-              <a href="/assets/CARE3R/project-overview.mp4">Watch the CARE3R overview (MP4)</a>
+              <source src="/assets/CARE3R/project-overview.mp4?v=2" type="video/mp4" />
+              <a href="/assets/CARE3R/project-overview.mp4?v=2">Watch the CARE3R overview (MP4)</a>
             </video>
           </div>
           <div class="hero-video-caption">
             <span>ESD-CONTACT &middot; CARE3R &middot; RESULTS</span
-            ><a href="/assets/CARE3R/project-overview.mp4" download="CARE3R.mp4">Download video &nbsp; &darr; &nbsp; MP4 &middot; 1:00</a>
+            ><a href="/assets/CARE3R/project-overview.mp4?v=2" download="CARE3R.mp4">Download video &nbsp; &darr; &nbsp; MP4 &middot; 1:00</a>
           </div>
+          <p class="hero-video-note">The grasping forceps is hidden in the 3D views to make the knife–tissue gap easier to see.</p>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo">
+        <div class="section-heading light reveal">
+          <p class="kicker">INTERACTIVE 3D COMPARISON</p>
+          <h2>See the gap<br /><em>from the same viewpoint.</em></h2>
+          <p>
+            Compare the three reconstructions frame by frame. Drag any point cloud to rotate them together, or scrub the timeline to inspect the knife
+            tip as it approaches and lifts from the tissue.
+          </p>
+        </div>
+        <div class="demo-shell reveal delay-1" id="demoShell">
+          <div class="demo-toolbar">
+            <div class="scene-tabs" role="group" aria-label="Validation examples">
+              <button class="scene-tab selected" data-scene="hover" aria-pressed="true">Sustained hover <small>Clip 012</small></button>
+              <button class="scene-tab" data-scene="transition" aria-pressed="false">Contact and lift <small>Clip 001</small></button>
+              <button class="scene-tab" data-scene="second" aria-pressed="false">Hover in another clip <small>Clip 005</small></button>
+            </div>
+            <div class="view-buttons" role="group" aria-label="Shared camera">
+              <button type="button" class="demo-button" id="viewFront">Camera view</button>
+              <button type="button" class="demo-button" id="viewReset">Reset angle</button>
+              <button type="button" class="demo-button icon" id="zoomOut" aria-label="Zoom out">−</button>
+              <button type="button" class="demo-button icon" id="zoomIn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="compare-grid">
+            <div class="demo-panel compare-input">
+              <div class="panel-top"><span>Monocular RGB</span><strong id="stateTag" class="compare-state">Hover</strong></div>
+              <div class="compare-stage">
+                <video
+                  id="demoInput"
+                  muted
+                  playsinline
+                  preload="none"
+                  poster="/assets/CARE3R/demo/v2/hover-input.webp"
+                  aria-label="Synchronized monocular input crop"
+                ></video>
+                <span id="demoTip" class="compare-tip" hidden></span>
+              </div>
+            </div>
+            <div class="demo-panel cloud-panel compare-model" data-compare="care">
+              <div class="panel-top"><span>CARE3R</span><strong data-gap="care">…</strong></div>
+              <div class="compare-stage">
+                <img class="cloud-poster" src="/assets/CARE3R/demo/v2/hover-care.webp" alt="CARE3R point cloud" />
+                <canvas tabindex="0" aria-label="CARE3R point cloud. Use the arrow keys to rotate all three views." hidden></canvas>
+                <canvas class="gap-overlay" aria-hidden="true" hidden></canvas>
+              </div>
+            </div>
+            <div class="demo-panel cloud-panel compare-model" data-compare="pi3">
+              <div class="panel-top"><span>Pi3</span><strong data-gap="pi3">…</strong></div>
+              <div class="compare-stage">
+                <img class="cloud-poster" src="/assets/CARE3R/demo/v2/hover-pi3.webp" alt="Pi3 point cloud" />
+                <canvas tabindex="0" aria-label="Pi3 point cloud. Use the arrow keys to rotate all three views." hidden></canvas>
+                <canvas class="gap-overlay" aria-hidden="true" hidden></canvas>
+              </div>
+            </div>
+            <div class="demo-panel cloud-panel compare-model" data-compare="dav3">
+              <div class="panel-top"><span>DAv3</span><strong data-gap="dav3">…</strong></div>
+              <div class="compare-stage">
+                <img class="cloud-poster" src="/assets/CARE3R/demo/v2/hover-dav3.webp" alt="DAv3 point cloud" />
+                <canvas tabindex="0" aria-label="DAv3 point cloud. Use the arrow keys to rotate all three views." hidden></canvas>
+                <canvas class="gap-overlay" aria-hidden="true" hidden></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="compare-controls">
+            <button type="button" class="demo-button demo-play" id="playToggle" disabled>Play</button>
+            <input id="timeline" type="range" min="0" max="1" value="0" aria-label="Frame timeline" disabled />
+            <span id="timeLabel" class="compare-frame">Clip 012</span>
+            <button type="button" class="demo-button" id="demoSpeed" aria-pressed="false" aria-label="Half speed">0.5×</button>
+          </div>
+          <div class="compare-chart">
+            <div class="panel-top">
+              <span>Signed axial gap (mm)</span>
+              <span id="fsReadout">FS reference</span>
+            </div>
+            <canvas id="gapChart" aria-label="Signed gap curves for CARE3R, Pi3, DAv3, and the stereo depth reference"></canvas>
+            <div class="chart-legend">
+              <span class="curve-key active" data-model="care"><i></i> CARE3R</span>
+              <span class="curve-key active" data-model="pi3"><i></i> Pi3</span>
+              <span class="curve-key active" data-model="dav3"><i></i> DAv3</span>
+              <span class="curve-key active" data-model="fs"><i></i> FS reference</span>
+            </div>
+          </div>
+          <div class="compare-notes">
+            <div class="compare-key">
+              <span><i class="dot blade-dot"></i> Knife tip</span>
+              <span><i class="dot tissue-dot"></i> Local tissue depth</span>
+              <span><i class="dash"></i> Axial gap</span>
+            </div>
+            <p id="sceneCaption">The knife hovers while the grasping forceps stays near the edge of the crop.</p>
+            <p>
+              The grasping forceps is hidden in the point clouds to make the knife–tissue gap easier to see. The RGB crop and gap measurements are
+              unchanged by this display mask.
+            </p>
+            <p>
+              Playback shows consecutive retained observations at 30 fps. The timeline follows frame order. Gap = local tissue depth − knife-tip
+              depth.
+            </p>
+            <p id="demoStatus" class="compare-status" role="status"></p>
+          </div>
+        </div>
+        <div class="demo-score-strip reveal">
+          <span class="demo-score-label">FOUR-CLIP CONTACT AUC</span><span><b>CARE3R</b> <strong>0.9489</strong></span
+          ><span>Pi3 <strong>0.8746</strong></span
+          ><span>DAv3 <strong>0.7974</strong></span
+          ><span>DAv3 (FT) <strong>0.8231</strong></span
+          ><small>clip means · aggregate benchmark results</small>
         </div>
       </section>
 
@@ -257,83 +367,6 @@
         </div>
       </section>
 
-      <section class="section demo-section" id="demo">
-        <div class="section-heading light reveal">
-          <p class="kicker">INTERACTIVE GAP EXPLORER</p>
-          <h2>Follow the gap<br /><em>through a monocular clip.</em></h2>
-          <p>
-            Scrub a validation clip to follow the signed instrument–tissue gap. Select a model to highlight its curve and drag the CARE3R point cloud
-            to rotate it.
-          </p>
-        </div>
-        <div class="demo-shell reveal delay-1">
-          <div class="demo-toolbar">
-            <div class="scene-tabs" role="tablist" aria-label="Demo clips">
-              <button class="scene-tab selected" data-scene="hover" role="tab">Longest hover <small>Clip 005</small></button>
-              <button class="scene-tab" data-scene="transition" role="tab">Contact transition <small>Clip 001</small></button>
-              <button class="scene-tab" data-scene="stereo" role="tab">Stereo session <small>Clip 012</small></button>
-              <button class="scene-tab" data-scene="ood" role="tab">Out-of-domain <small>Clip 011</small></button>
-            </div>
-            <div class="demo-note"><span class="live-dot"></span> web preview · paper-derived gap data</div>
-          </div>
-          <div class="demo-grid">
-            <div class="demo-panel frame-panel">
-              <div class="panel-top"><span>INPUT FRAME</span><span id="frameId">frame 525</span></div>
-              <div class="frame-stage">
-                <img id="demoInput" src="/assets/CARE3R/demo/input_context.png" alt="Synchronized monocular input frame" />
-                <div class="frame-crosshair" aria-hidden="true"></div>
-                <span class="frame-tag" id="stateTag">HOVER</span>
-              </div>
-              <div class="timeline-wrap">
-                <div class="timeline-control">
-                  <button id="playToggle" aria-label="Play clip">▶</button
-                  ><input id="timeline" type="range" min="0" max="79" value="28" aria-label="Clip timeline" />
-                </div>
-                <div class="timeline-labels"><span>start</span><span id="timeLabel">t = 28 / 80</span><span>end</span></div>
-              </div>
-              <div class="scene-caption" id="sceneCaption">
-                A sustained hover interval. CARE3R keeps a clear positive gap as the instrument moves.
-              </div>
-            </div>
-            <div class="demo-panel cloud-panel">
-              <div class="panel-top">
-                <span id="cloudTitle">CARE3R POINT MAP</span><span class="orbit-help" id="cloudSnapshot">nearest snapshot · drag to orbit</span>
-              </div>
-              <canvas id="cloudCanvas" aria-label="Interactive CARE3R point map preview"></canvas>
-              <div class="cloud-legend">
-                <span><i class="dot tissue-dot"></i> tissue</span><span><i class="dot blade-dot"></i> tip</span
-                ><span><i class="dash"></i> local gap</span>
-              </div>
-              <div class="cloud-badge"><span class="badge-label">CARE3R GAP</span><strong id="cloudGap">+13.8</strong><small>mm</small></div>
-            </div>
-            <div class="demo-panel chart-panel">
-              <div class="panel-top"><span>MODEL GAP · PER FRAME</span><span>mm</span></div>
-              <canvas id="gapChart" aria-label="Gap curves"></canvas>
-              <div class="chart-legend">
-                <button class="curve-key active" data-model="care"><i></i> CARE3R</button
-                ><button class="curve-key" data-model="pi3"><i></i> Pi3</button><button class="curve-key" data-model="dav3"><i></i> DAv3</button
-                ><button class="curve-key" data-model="fs"><i></i> FS reference</button>
-              </div>
-              <div class="chart-readout">
-                <div><span class="readout-label" id="curveReadoutLabel">CARE GAP</span><strong id="selectedGap">+13.8 mm</strong></div>
-                <div><span class="readout-label">annotation</span><strong class="readout-state" id="chartState">hover</strong></div>
-              </div>
-            </div>
-          </div>
-          <div class="demo-foot">
-            <span><b>gap = tissue depth − tip depth</b></span
-            ><span>Gap curves use sampled validation frames. The point cloud shows the nearest CARE3R snapshot.</span>
-          </div>
-        </div>
-        <div class="demo-score-strip reveal">
-          <span class="demo-score-label">FOUR-CLIP CONTACT AUC</span><span><b>CARE3R</b> <strong>0.9489</strong></span
-          ><span>Pi3 <strong>0.8746</strong></span
-          ><span>DAv3 <strong>0.7974</strong></span
-          ><span>DAv3 (FT) <strong>0.8231</strong></span
-          ><small>clip means · aggregate benchmark results</small>
-        </div>
-      </section>
-
       <section class="section results-section" id="results">
         <div class="section-heading reveal">
           <p class="kicker">RESULTS</p>
@@ -462,8 +495,6 @@
       ><span>ICLR 2027</span>
     </footer>
     <div class="toast" id="toast">BibTeX copied</div>
-    <script src="demo-data.js"></script>
-    <script src="pointmaps-data.js"></script>
-    <script src="app.js"></script>
+    <script type="module" src="app.js?v=2"></script>
   </body>
 </html>
