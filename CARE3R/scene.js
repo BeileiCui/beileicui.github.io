@@ -1,14 +1,16 @@
-﻿import { sizeCanvas } from "./cloud-view.js?v=3";
+import { sizeCanvas } from "./cloud-view.js?v=3";
 
-const source = "/assets/CARE3R/demo/v4/";
+const source = "/assets/CARE3R/scared-d5k3/";
 const vertex = [
   "attribute vec3 xyz, rgb;",
   "uniform vec3 horizontal, vertical, forward;",
   "uniform vec2 projection;",
+  "uniform vec3 center;",
+  "uniform float unit;",
   "uniform float diameter;",
   "varying vec3 color;",
   "void main() {",
-  "  vec3 p = xyz * 0.01 - vec3(0., -3., 69.);",
+  "  vec3 p = (xyz * 0.01 - center) / unit;",
   "  float z = dot(forward,p) + 300.;",
   "  gl_Position = vec4(projection * vec2(dot(horizontal,p),-dot(vertical,p)) / z, z / 300. - 1., 1.);",
   "  gl_PointSize = diameter * 300. / z;",
@@ -24,7 +26,7 @@ const fragment = [
   "}",
 ].join("\n");
 
-function initCloud(canvas, points) {
+function initCloud(canvas, points, framing) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: true });
   if (!gl) throw Error("WebGL unavailable");
   const program = gl.createProgram();
@@ -56,6 +58,8 @@ function initCloud(canvas, points) {
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(10 / 255, 25 / 255, 34 / 255, 1);
   const uniform = (key) => gl.getUniformLocation(program, key);
+  gl.uniform3fv(uniform("center"), framing.center);
+  gl.uniform1f(uniform("unit"), framing.unit);
   return (w, h, focal, axes) => {
     gl.viewport(0, 0, w, h);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -73,11 +77,12 @@ export async function bindScene(section) {
     overlay = get("#orbitCameras");
   const buttons = [...section.querySelectorAll("[data-view]")];
   const reset = get("#resetOrbit");
-  let current = 2,
+  let current = Number(section.querySelector("[data-view][aria-pressed=true]").dataset.view),
     yaw = -0.72,
     pitch = 0.2,
     pointer,
     poses,
+    framing,
     drawPoints;
   const ctx = overlay.getContext("2d");
   function draw() {
@@ -89,10 +94,10 @@ export async function bindScene(section) {
       cp = Math.cos(pitch),
       sp = Math.sin(pitch);
     const axes = { horizontal: [cy, 0, -sy], vertical: [-sp * sy, cp, -sp * cy], forward: [cp * sy, sp, cp * cy] };
-    const focal = 300 * Math.min(w / 193, h / 160);
+    const focal = 300 * Math.min(w / 172, h / 168);
     drawPoints(w, h, focal, axes);
     function project([x, y, z]) {
-      const p = [x, y + 3, z - 69];
+      const p = [x, y, z].map((a, i) => (a - framing.center[i]) / framing.unit);
       const s = focal / (300 + dot(p, axes.forward));
       return [w / 2 + s * dot(p, axes.horizontal), h / 2 + s * dot(p, axes.vertical)];
     }
@@ -119,7 +124,7 @@ export async function bindScene(section) {
         [4, -3.2, 6],
         [4, 3.2, 6],
         [-4, 3.2, 6],
-      ].map((p) => project(rotation.map((row, j) => dot(row, p) + position[j])));
+      ].map((p) => project(rotation.map((row, j) => dot(row, p) * framing.unit + position[j])));
       const outline = [...corners, corners[0]];
       const width = active ? 1.9 : 1.15;
       for (const corner of corners) path([origin, corner], color, width);
@@ -201,7 +206,8 @@ export async function bindScene(section) {
     const [meta, points] = await Promise.all([a.json(), new Response(b.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()]);
     if (points.byteLength !== meta.count * 10) throw Error("Invalid point count");
     poses = meta.views;
-    drawPoints = initCloud(canvas, points);
+    framing = meta.framing;
+    drawPoints = initCloud(canvas, points, framing);
     get("#orbitPoster").hidden = true;
     canvas.hidden = overlay.hidden = false;
     draw();

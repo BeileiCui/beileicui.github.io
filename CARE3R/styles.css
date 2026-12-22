@@ -218,8 +218,7 @@ h2 em {
   margin: 25px 0 4px;
   max-width: 650px;
 }
-.authors a,
-.authors .author-link {
+.authors a {
   color: var(--teal-dark);
   font-weight: 700;
 }
@@ -2593,6 +2592,10 @@ footer .brand-mark {
 #demo .observation[data-state="0"] small {
   color: #c2e5dc;
 }
+#demo .observation small.ground-truth {
+  color: #f2fffb;
+  font-weight: 700;
+}
 .demo-hint {
   margin: 12px 15px 0;
   color: #bdd2d4;
@@ -3528,9 +3531,12 @@ footer .brand-mark {
   .bench-table [class^="rank-"] {
     padding-inline: 3px;
   }
+  .bench-table tbody tr:last-child th {
+    white-space: normal;
+  }
   .bench-table tbody th,
   .bench-table thead tr:nth-child(2)::before {
-    width: 23%;
+    width: 26%;
     padding-left: 6px;
   }
   .bench-key span:last-child {

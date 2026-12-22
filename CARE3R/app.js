@@ -45,7 +45,7 @@ function init() {
     (entries) => {
       if (entries.some((e) => e.isIntersecting)) {
         observer3d.disconnect();
-        import("./scene.js?v=4")
+        import("./scene.js?v=6")
           .then(({ bindScene }) => bindScene(target))
           .catch(() => {
             $("#orbitHelp").textContent = "Static preview";
