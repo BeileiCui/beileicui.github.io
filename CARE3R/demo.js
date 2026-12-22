@@ -1,13 +1,13 @@
-﻿import { PointCloud, sizeCanvas } from "./cloud-view.js";
+﻿import { PointCloud, sizeCanvas } from "./cloud-view.js?v=3";
 
 const modelKeys = ["care", "pi3", "dav3"];
 const palette = { care: "#7de0ce", pi3: "#eea374", dav3: "#ba9de8", fs: "#ccd9df" };
 const captions = {
-  hover: "The knife remains above the tissue in Clip 012. CARE3R preserves more separation than the two baselines in this interval.",
+  hover: "The side view shows sustained hover in Clip 012. Compare how much separation each model reconstructs as the knife moves.",
   transition: "Follow the knife through its approach, contact, and lift in Clip 001. The annotation comes from the synchronized side view.",
   second: "This example follows hover in Clip 005 as the geometry around the knife tip changes.",
 };
-const path = "/assets/CARE3R/demo/v2/";
+const path = "/assets/CARE3R/demo/v3/";
 const signed = (v) => (v > 0 ? "+" : "") + v.toFixed(1) + " mm";
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -38,6 +38,13 @@ export function bindDemo() {
     status = $("#demoStatus");
   const chart = $("#gapChart"),
     arrow = $("#demoTip");
+  const primary = $("#demoPrimary"),
+    side = $("#demoSide");
+  const primaryCtx = primary.getContext("2d"),
+    sideCtx = side.getContext("2d");
+  const sideArrow = $("#demoSideTip");
+  const posters = [$("#demoInputPoster"), $("#demoSidePoster")];
+  video.defaultPlaybackRate = 0.5;
   const tabs = $$("[data-scene]");
   const speed = $("#demoSpeed");
   const cache = new Map();
@@ -130,10 +137,21 @@ export function bindDemo() {
     timeline.value = index;
     timeline.setAttribute("aria-valuetext", "Frame " + (index + 1) + " of " + scene.rows.length);
     $("#fsReadout").textContent = "FS " + signed(r.fs);
-    const [x, y, side] = scene.crop;
-    arrow.style.left = (100 * (r.tip[0] - x)) / side + "%";
-    arrow.style.top = (100 * (r.tip[1] - y)) / side + "%";
-    arrow.hidden = false;
+    const half = video.videoWidth / 2;
+    primaryCtx.drawImage(video, 0, 0, half, video.videoHeight, 0, 0, primary.width, primary.height);
+    sideCtx.drawImage(video, half, 0, half, video.videoHeight, 0, 0, side.width, side.height);
+    for (const canvas of [primary, side]) {
+      canvas.dataset.frame = r.frame;
+      canvas.hidden = false;
+    }
+    for (const poster of posters) poster.hidden = true;
+    function mark(el, [u, v], [x, y, size]) {
+      el.style.left = (100 * (u - x)) / size + "%";
+      el.style.top = (100 * (v - y)) / size + "%";
+      el.hidden = false;
+    }
+    mark(arrow, r.tip, scene.crop);
+    mark(sideArrow, r.sideTip, scene.sideCrop);
     const m = scene.grid ** 2;
     modelKeys.forEach((key, i) => {
       $("[data-gap=" + key + "]").textContent = signed(r[key]);
@@ -183,7 +201,12 @@ export function bindDemo() {
     selected = name;
     scene = null;
     video.pause();
-    arrow.hidden = true;
+    arrow.hidden = sideArrow.hidden = true;
+    for (const canvas of [primary, side]) {
+      delete canvas.dataset.frame;
+      canvas.hidden = true;
+    }
+    for (const poster of posters) poster.hidden = false;
     play.disabled = timeline.disabled = true;
     $("#sceneCaption").textContent = captions[name];
     $("#timeLabel").textContent = "Loading clip…";
@@ -203,7 +226,8 @@ export function bindDemo() {
         c.hidden = true;
       });
     }
-    video.poster = path + name + "-input.webp";
+    posters[0].src = path + name + "-input.webp";
+    posters[1].src = path + name + "-side.webp";
     video.removeAttribute("data-frame");
     status.textContent = "Loading synchronized video and point clouds…";
     try {
@@ -233,7 +257,7 @@ export function bindDemo() {
       if (req !== change) return;
       loaded = true;
       status.textContent = clouds ? "" : "Live rotation requires WebGL. The three point clouds show the opening frame.";
-      play.disabled = timeline.disabled = false;
+      play.disabled = timeline.disabled = !clouds;
       present(scene.poster, true);
     } catch (error) {
       if (req !== change) return;

@@ -28,7 +28,7 @@ const fragmentSource = [
   "varying vec2 colorUV;",
   "void main() {",
   "  if (distance(gl_PointCoord, vec2(0.5)) > 0.50) discard;",
-  "  vec3 color = texture2D(rgb, colorUV).rgb;",
+  "  vec3 color = texture2D(rgb, vec2(0.5 * colorUV.x, colorUV.y)).rgb;",
   "  gl_FragColor = vec4(clamp((color - 0.502) * 1.06 + 0.518, 0.0, 1.0), 1.0);",
   "}",
 ].join("\n");

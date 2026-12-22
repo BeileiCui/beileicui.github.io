@@ -1,4 +1,4 @@
-import { bindDemo } from "./demo.js";
+import { bindDemo } from "./demo.js?v=3";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="285" viewBox="0 0 440 285">
+  <rect x="1" y="1" width="438" height="283" rx="15" fill="#fcfefd" stroke="#cadbd8"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="24" y="36" font-size="22" font-weight="700" fill="#143540">Hover</text>
+    <text x="24" y="61" font-size="14" fill="#48656d">A visible gap remains under the knife tip.</text>
+    <path d="M25 208 Q108 198 161 204 Q205 209 235 207 Q307 201 415 208 L415 252 Q272 266 25 253Z" fill="#cce9e0"/>
+    <path d="M25 208 Q108 198 161 204 Q205 209 235 207 Q307 201 415 208" fill="none" stroke="#138779" stroke-width="3"/>
+    <path d="M41 223 Q120 216 180 221 T316 220 T400 222 M36 234 Q158 223 239 233 T406 234" fill="none" stroke="#a4d0c4" stroke-width="1.2"/>
+    <text x="29" y="250" font-size="12" font-weight="600" fill="#185b55">Tissue surface</text>
+    <g transform="translate(0 -46)">
+      <path d="M84 138 L174 174 L165 197 L76 161 Q69 158 72 150 L77 141 Q79 137 84 138Z" fill="#55717e" stroke="#24444f" stroke-width="2"/>
+      <path d="M173 175 L193 185 L187 200 L166 196Z" fill="#a1b4ba" stroke="#24444f" stroke-width="2"/>
+      <path d="M188 193 L228 206 L235 207" fill="none" stroke="#344f5a" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M235 161V207" stroke="#de744d" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="235" cy="207" r="4" fill="#079786" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="235" cy="161" r="5.5" fill="#ef9169" stroke="#fff" stroke-width="1.7"/>
+    <path d="M242 184.0 H251 L266 169.0 H278" fill="none" stroke="#8d5e4f" stroke-width="1"/>
+    <text x="283" y="173.0" font-size="12" font-weight="600" fill="#80442e">Knife-tip gap</text>
+  </g>
+</svg>
