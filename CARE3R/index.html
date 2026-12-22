@@ -321,7 +321,7 @@
           </p>
           <div class="measure-box">
             <div class="measure-bar">
-              <span>CARE3R · Clip 001</span><label><input type="checkbox" id="sampleOverlay" checked /> Show samples</label>
+              <span>CARE3R · Clip 001</span><label><input type="checkbox" id="sampleOverlay" checked /> Show sampling regions</label>
             </div>
             <div id="measure-hover" class="measure-example">
               <div class="measure-steps">
@@ -636,7 +636,7 @@
                 </li>
                 <li>
                   <b>Measure the gap.</b> Align depth per frame to the FoundationStereo tissue median for Clips 001, 005 and 012. Keep native scale
-                  for Clip 011. Subtract the tip median from the tissue median shown above.
+                  for Clip 011. Subtract the median tip depth from the median depth of the surrounding tissue.
                 </li>
                 <li>
                   <b>Compare predictions.</b> Use the negative gap as the contact score. Compute ROC–AUC and AP per clip using the contact and hover
@@ -806,7 +806,10 @@
                 <strong>0.7974</strong>
               </div>
             </div>
-            <div class="result-foot">Four validation clips · clip means</div>
+            <div class="result-foot">
+              Four validation clips · clip means &nbsp;
+              <a href="#benchmark-results" style="color: #08776e; text-decoration: underline; text-underline-offset: 3px">See Table 1 ↑</a>
+            </div>
           </div>
           <div class="radar-card">
             <div class="result-card-head"><span>CONVENTIONAL TASKS</span><span class="result-prompt">CARE3R</span></div>
