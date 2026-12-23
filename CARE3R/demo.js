@@ -6,6 +6,9 @@ const captions = {
   hover: "The side view shows sustained hover in Clip 012. Compare how much separation each model reconstructs as the knife moves.",
   transition: "Follow the knife through its approach, contact, and lift in Clip 001. The annotation comes from the synchronized side view.",
   second: "This example follows hover in Clip 005 as the geometry around the knife tip changes.",
+  hold: "In Clip 001, the tip rests on the tissue before lifting away. Watch the CARE3R gap stay close to zero during contact and widen as the tip lifts.",
+  touches:
+    "The knife touches the tissue twice in Clip 012. The two dips in the CARE3R curve correspond to the touches, with a clear rise between them.",
 };
 const path = "/assets/CARE3R/demo/v4/";
 const signed = (v) => {
@@ -73,8 +76,12 @@ export function bindDemo() {
       if (depth.length !== json.rows.length * modelKeys.length * json.grid ** 2) throw Error("Incorrect reconstruction length");
       return { ...json, depth };
     });
+    // Keep memory usage bounded as visitors switch between the five sequences.
+    if (cache.size >= 3) cache.delete(cache.keys().next().value);
     cache.set(name, requests);
-    requests.catch(() => cache.delete(name));
+    requests.catch(() => {
+      if (cache.get(name) === requests) cache.delete(name);
+    });
     return requests;
   }
 

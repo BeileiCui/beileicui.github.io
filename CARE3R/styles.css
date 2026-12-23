@@ -2183,6 +2183,53 @@ footer .brand-mark {
 #demo .scene-tab {
   flex: 0 1 auto;
 }
+@media (max-width: 720px) {
+  #demo .scene-tabs {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #demo .scene-tab {
+    grid-column: span 2;
+    text-align: center;
+    padding-inline: 2px;
+    background: #102934;
+  }
+  #demo .scene-tab:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  #demo .scene-tab.selected {
+    background: #1e444d;
+    border-color: #55978e;
+    color: #b7f7e9;
+  }
+  #demo .scene-tab.selected:before {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  #demo .compare-controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 6px;
+  }
+  #demo .compare-controls input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+    height: 24px;
+  }
+  #demo .compare-frame {
+    text-align: center;
+  }
+  #demo .scene-tab span {
+    display: none;
+  }
+  #demo .scene-tab::first-letter {
+    text-transform: uppercase;
+  }
+}
 .view-buttons {
   display: flex;
   flex-wrap: wrap;
