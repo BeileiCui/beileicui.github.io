@@ -7,7 +7,8 @@ const bib = `@inproceedings{cui2027care3r,
   title = {CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy},
   author = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Gao, Huxin and Wang, Guankun and Liu, Changjing and Shao, Liangjing and Bai, Long and Ren, Hongliang},
   booktitle = {International Conference on Learning Representations},
-  year = {2027}
+  year = {2027},
+  url = {https://arxiv.org/abs/2612.37408}
 }`;
 
 function copyCitation() {
