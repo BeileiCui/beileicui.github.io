@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper **CARE3R**, on contact-aware feed-forward 3D reconstruction for surgical endoscopy, is accepted by [ICLR 2027](https://iclr.cc/)!
+Our paper [CARE3R](/CARE3R/) on contact-aware feed-forward 3D reconstruction for surgical endoscopy was accepted at [ICLR 2027](https://iclr.cc/)!
