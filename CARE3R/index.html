@@ -7,7 +7,7 @@
     <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
     <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
     <link rel="icon" href="/assets/CARE3R/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body>
     <div class="progress" id="progress"></div>
@@ -45,7 +45,9 @@
           <div class="hero-actions">
             <a class="button primary" href="https://arxiv.org/abs/2612.37408" target="_blank" rel="noopener">Paper <small>arXiv</small></a>
             <a class="button ghost" href="https://github.com/BeileiCui/CARE3R" target="_blank" rel="noopener">Code <small>GitHub</small></a>
-            <a class="button ghost disabled" href="#dataset" aria-disabled="true">Dataset <small>soon</small></a>
+            <a class="button ghost" href="https://huggingface.co/datasets/BeileiCui/ESD-Contact" target="_blank" rel="noopener"
+              >Dataset <small>Hugging Face</small></a
+            >
             <button class="button ghost" id="copyBib">BibTeX <span>&#8599;</span></button>
           </div>
         </div>
@@ -624,8 +626,8 @@
             <div>
               <h3>Evaluate your model on ESD-Contact</h3>
               <p>
-                The CARE3R training and inference code is now available. We welcome geometric models that predict depth from monocular RGB. The
-                ESD-Contact dataset and standalone scoring tool will be published separately.
+                <a href="https://huggingface.co/datasets/BeileiCui/ESD-Contact" target="_blank" rel="noopener">Get ESD-Contact on Hugging Face ↗</a>
+                and evaluate depth predictions from any monocular geometry model.
               </p>
             </div>
             <button type="button" id="guideButton" aria-expanded="false" aria-controls="evaluationGuide">
@@ -646,7 +648,10 @@
                   labels, then average the four scores for each metric. Exclude near-contact frames from this binary comparison.
                 </li>
               </ol>
-              <a href="#demo">Explore the predictions in the interactive demo ↑</a>
+              <a href="https://huggingface.co/datasets/BeileiCui/ESD-Contact/resolve/main/ESD-Contact.zip?download=true"
+                >Download ESD-Contact.zip (36.7 GB) ↓</a
+              >
+              &middot; <a href="#demo">Explore the interactive demo ↑</a>
             </div>
           </div>
         </div>
