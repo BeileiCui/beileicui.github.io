@@ -7,7 +7,7 @@
     <meta name="description" content="CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy." />
     <title>CARE3R | Contact-aware 3D reconstruction for surgical endoscopy</title>
     <link rel="icon" href="/assets/CARE3R/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <div class="progress" id="progress"></div>
@@ -67,9 +67,13 @@
         <div class="demo-shell" id="demoShell">
           <div class="demo-toolbar">
             <div class="scene-tabs" role="group" aria-label="Validation examples">
-              <button class="scene-tab selected" data-scene="hover" aria-pressed="true">Sustained hover I <small>Clip 012</small></button>
+              <button class="scene-tab selected" data-scene="hover" aria-pressed="true">
+                <span>Sustained </span>hover I <small>Clip 012</small>
+              </button>
               <button class="scene-tab" data-scene="transition" aria-pressed="false">Contact and lift <small>Clip 001</small></button>
-              <button class="scene-tab" data-scene="second" aria-pressed="false">Sustained hover II <small>Clip 005</small></button>
+              <button class="scene-tab" data-scene="second" aria-pressed="false"><span>Sustained </span>hover II <small>Clip 005</small></button>
+              <button class="scene-tab" data-scene="hold" aria-pressed="false">Sustained contact <small>Clip 001</small></button>
+              <button class="scene-tab" data-scene="touches" aria-pressed="false">Two contacts <small>Clip 012</small></button>
             </div>
             <div class="view-buttons" role="group" aria-label="Shared camera">
               <button type="button" class="demo-button" id="viewFront">Camera view</button>
@@ -971,6 +975,6 @@
       ><span>ICLR 2027</span>
     </footer>
     <div class="toast" id="toast">BibTeX copied</div>
-    <script type="module" src="app.js?v=7"></script>
+    <script type="module" src="app.js?v=8"></script>
   </body>
 </html>
