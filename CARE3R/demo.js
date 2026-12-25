@@ -1,4 +1,4 @@
-﻿import { PointCloud, sizeCanvas } from "./cloud-view.js?v=3";
+import { PointCloud, sizeCanvas } from "./cloud-view.js?v=4";
 
 const modelKeys = ["care", "pi3", "dav3"];
 const palette = { care: "#7de0ce", pi3: "#eea374", dav3: "#ba9de8", fs: "#ccd9df" };
@@ -68,13 +68,22 @@ export function bindDemo() {
 
   async function download(name) {
     if (cache.has(name)) return cache.get(name);
-    const requests = Promise.all([fetch(path + name + ".json"), fetch(path + name + ".depth.gz")]).then(async ([a, b]) => {
-      if (!a.ok || !b.ok) throw Error("Unable to load reconstruction samples");
+    const requests = Promise.all([
+      fetch(path + name + ".json"),
+      fetch(path + name + ".depth.gz"),
+      fetch(path + name + "-colors.bin.gz"),
+    ]).then(async ([a, b, c]) => {
+      if (!a.ok || !b.ok || !c.ok) throw Error("Unable to load reconstruction samples");
       const json = await a.json();
-      const data = await new Response(b.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-      const depth = new Uint16Array(data);
+      const [depthData, colorData] = await Promise.all([
+        new Response(b.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
+        new Response(c.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
+      ]);
+      const depth = new Uint16Array(depthData);
+      const colors = new Uint8Array(colorData);
       if (depth.length !== json.rows.length * modelKeys.length * json.grid ** 2) throw Error("Incorrect reconstruction length");
-      return { ...json, depth };
+      if (colors.length !== json.rows.length * json.grid ** 2 * 3) throw Error("Incorrect point-color length");
+      return { ...json, depth, colors };
     });
     // Keep memory usage bounded as visitors switch between the five sequences.
     if (cache.size >= 3) cache.delete(cache.keys().next().value);
@@ -172,7 +181,8 @@ export function bindDemo() {
       $("[data-gap=" + key + "]").textContent = signed(r[key]);
       if (!clouds) return;
       const offset = (index * modelKeys.length + i) * m;
-      clouds[i].setFrame(video, scene.depth.subarray(offset, offset + m), r);
+      const colorOffset = index * m * 3;
+      clouds[i].setFrame(scene.depth.subarray(offset, offset + m), scene.colors.subarray(colorOffset, colorOffset + m * 3), r);
     });
     drawClouds();
     drawChart();

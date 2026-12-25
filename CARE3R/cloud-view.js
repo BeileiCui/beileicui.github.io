@@ -122,7 +122,7 @@ export class PointCloud {
     this.frame = null;
   }
 
-  setFrame(video, depth, row) {
+  setFrame(depth, colors, row) {
     if (this.frame === row.frame) return;
     const { gl } = this;
     gl.bindBuffer(gl.ARRAY_BUFFER, this.depth);
@@ -130,7 +130,7 @@ export class PointCloud {
     gl.enableVertexAttribArray(this.attrZ);
     gl.vertexAttribPointer(this.attrZ, 1, gl.UNSIGNED_SHORT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, this.texture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, this.grid, this.grid, 0, gl.RGB, gl.UNSIGNED_BYTE, colors);
     this.frame = row.frame;
     this.canvas.dataset.frame = row.frame;
   }
