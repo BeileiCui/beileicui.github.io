@@ -220,7 +220,12 @@ h2 em {
 }
 .authors a {
   color: var(--teal-dark);
-  font-weight: 700;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+.authors a:hover,
+.authors a:focus-visible {
+  text-decoration: underline;
 }
 .affiliation {
   font-size: 11px;
@@ -1759,6 +1764,7 @@ footer .brand-mark {
   letter-spacing: -0.04em;
 }
 .hero .authors {
+  text-wrap: balance;
   max-width: 1040px;
   margin: 23px auto 5px;
   color: #455a62;
