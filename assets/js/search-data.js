@@ -144,6 +144,13 @@ ninja.data = [{
           window.open("mailto:%62%65%69%6C%65%69%63%75%69@%6C%69%6E%6B.%63%75%68%6B.%65%64%75.%68%6B", "_blank");
         },
       },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/BeileiCui", "_blank");
+        },
+      },{
         id: 'social-inspire',
         title: 'Inspire HEP',
         section: 'Socials',
@@ -156,6 +163,20 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("https://www.linkedin.com/in/beilei-cui-1018b2253", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0009-7900-8032", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Beilei-Cui-2/", "_blank");
         },
       },{
         id: 'social-scholar',
