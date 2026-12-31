@@ -102,15 +102,24 @@
         }
       }
 
+      .links,
+      .badges {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 0.625rem;
+      }
+
       .links {
+        margin: 0.375rem 0.375rem 0.375rem 0;
+
         a.btn {
           color: var(--global-text-color);
           border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          padding: 0.25rem 1rem;
+          margin: 0;
 
           &:hover {
             color: var(--global-theme-color);
@@ -122,8 +131,23 @@
         }
       }
 
+      @media (max-width: 767.98px) {
+        .links {
+          gap: 0.25rem;
+          margin-right: 0;
+
+          a.btn {
+            padding-inline: clamp(0.25rem, 3vw - 0.35rem, 0.625rem);
+          }
+        }
+      }
+
       .badges {
-        padding-bottom: 0.5rem;
+        a,
+        img {
+          display: block;
+        }
+
         span {
           display: inline-block;
           color: v.$black-color;

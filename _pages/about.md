@@ -15,6 +15,7 @@ profile:
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # show contact links below the biography
+visitor_globe_id: "5e3361a9-1757-452f-8047-c8415cc7e2d6"
 
 announcements:
   enabled: true # includes a list of news items

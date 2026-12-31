@@ -226,6 +226,11 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Match the visitor count and attribution to the active theme.
+.visitor-globe > div {
+  color: var(--global-text-color) !important;
+}
+
 .wechat-modal {
   display: none;
   position: fixed;
