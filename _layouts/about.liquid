@@ -97,6 +97,30 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
+    {% if site.data.education.size > 0 %}
+      <section class="education" aria-labelledby="education">
+        <h2 id="education">education</h2>
+        <ol>
+          {% for study in site.data.education %}
+            <li>
+              <img
+                src="{{ study.emblem | prepend: '/assets/img/education/' | relative_url }}"
+                width="88"
+                height="88"
+                loading="lazy"
+                alt=""
+              >
+              <div>
+                <span class="education-period">{{ study.period }}</span>
+                <a href="{{ study.url }}">{{ study.school | escape }}</a>
+                <span class="education-program">{{ study.program | escape }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% include newsletter.liquid center=true %}
     {% endif %}
