@@ -8,3 +8,12 @@ github_repos:
   - BeileiCui/SurgicalDINO
   - BeileiCui/EndoDAC
   - BeileiCui/TR2M
+  - BeileiCui/CARE3R
+
+# Shown when the external GitHub stats cards are unavailable.
+repo_descriptions:
+  BeileiCui/MS-TFAL: Learning from noisy labels for robust video segmentation (MICCAI 2023)
+  BeileiCui/SurgicalDINO: Adapting foundation models for depth estimation in endoscopic surgery (IPCAI 2024)
+  BeileiCui/EndoDAC: Self-supervised depth estimation from any endoscopic camera (MICCAI 2024)
+  BeileiCui/TR2M: Converting monocular relative depth to metric depth with language descriptions (CVPR 2026)
+  BeileiCui/CARE3R: Contact-aware feed-forward 3D reconstruction for surgical endoscopy (ICLR 2027)

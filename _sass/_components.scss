@@ -164,10 +164,44 @@ ul.task-list input[type="checkbox"] {
 
 // Repositories
 
+.repo,
+.repo img {
+  max-width: 100%;
+}
+
 @media (min-width: 768px) {
   .repo {
     max-width: 50%;
   }
+}
+
+// Each theme keeps its own card when the other image fails to load.
+:root:not([data-theme="dark"]) .only-light ~ .repo-fallback,
+html[data-theme="dark"] .only-dark ~ .repo-fallback {
+  display: none;
+}
+
+.repo-fallback {
+  display: block;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+
+  strong {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: color-mix(in srgb, var(--global-theme-color) 75%, var(--global-text-color));
+  }
+
+  span {
+    color: var(--global-text-color);
+    font-size: 0.9375rem;
+  }
+}
+
+.repo a:hover .repo-fallback,
+.repo a:focus-visible .repo-fallback {
+  border-color: var(--global-theme-color);
 }
 
 // Contact links below the biography
@@ -226,6 +260,22 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Keep dates together and leave room for the news text on narrow screens.
+@media (max-width: 575px) {
+  .news .table {
+    th,
+    td {
+      padding-inline: 0;
+      font-size: clamp(0.875rem, 4.25vw, 1rem);
+    }
+
+    th {
+      white-space: nowrap;
+      padding-right: 0.375rem;
+    }
+  }
+}
+
 // Academic history on the homepage
 .education {
   margin: 2.5rem 0;
@@ -245,8 +295,8 @@ ul.task-list input[type="checkbox"] {
   }
 
   img {
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
     flex: none;
     padding: 0.25rem;
     background: white;
@@ -287,7 +337,7 @@ ul.task-list input[type="checkbox"] {
     ol {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0;
-      background: linear-gradient(var(--global-divider-color), var(--global-divider-color)) center 2.75rem / 75% 1px no-repeat;
+      background: linear-gradient(var(--global-divider-color), var(--global-divider-color)) center 2.375rem / 75% 1px no-repeat;
     }
 
     li {
@@ -307,8 +357,8 @@ ul.task-list input[type="checkbox"] {
 
     img {
       margin-bottom: 0.75rem;
-      width: 5.5rem;
-      height: 5.5rem;
+      width: 4.75rem;
+      height: 4.75rem;
       box-shadow: 0 0 0 0.625rem var(--global-bg-color);
     }
   }
