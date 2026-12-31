@@ -1,8 +1,6 @@
 github_users:
   - BeileiCui
 
-repo_description_lines_max: 2
-
 github_repos:
   - BeileiCui/MS-TFAL
   - BeileiCui/SurgicalDINO
@@ -10,10 +8,18 @@ github_repos:
   - BeileiCui/TR2M
   - BeileiCui/CARE3R
 
-# Shown when the external GitHub stats cards are unavailable.
 repo_descriptions:
   BeileiCui/MS-TFAL: Learning from noisy labels for robust video segmentation (MICCAI 2023)
   BeileiCui/SurgicalDINO: Adapting foundation models for depth estimation in endoscopic surgery (IPCAI 2024)
   BeileiCui/EndoDAC: Self-supervised depth estimation from any endoscopic camera (MICCAI 2024)
   BeileiCui/TR2M: Converting monocular relative depth to metric depth with language descriptions (CVPR 2026)
   BeileiCui/CARE3R: Contact-aware feed-forward 3D reconstruction for surgical endoscopy (ICLR 2027)
+
+# Initial counts for visitors without access to the GitHub API.
+stars_checked: "2027-01-01"
+repo_stars:
+  BeileiCui/MS-TFAL: 10
+  BeileiCui/SurgicalDINO: 70
+  BeileiCui/EndoDAC: 98
+  BeileiCui/TR2M: 37
+  BeileiCui/CARE3R: 0

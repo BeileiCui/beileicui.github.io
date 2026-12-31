@@ -44,4 +44,5 @@ nav_order: 4
     {% include repository/repo.liquid repository=repo %}
   {% endfor %}
 </div>
+<script type="module" src="{{ '/assets/js/repository-stars.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
