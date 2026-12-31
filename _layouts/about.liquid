@@ -55,8 +55,10 @@ layout: default
               <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar
             </a>
           {% endif %}
-          {% if socials.rss_icon %}
-            <a href="{{ '/feed.xml' | relative_url }}"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+          {% if socials.linkedin_username %}
+            <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | uri_escape }}/">
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+            </a>
           {% endif %}
         </nav>
         {% if site.contact_note %}

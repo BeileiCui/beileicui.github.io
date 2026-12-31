@@ -4,7 +4,7 @@
 cv_pdf: /assets/pdf/CV_Beilei_Cui.pdf # path to your CV PDF file
 email: beileicui@link.cuhk.edu.hk # your email address
 inspirehep_id: # Inspire HEP author ID
-rss_icon: true # comment this line to hide the RSS icon
+linkedin_username: beilei-cui-1018b2253
 scholar_userid: G-WO0oYAAAAJ # your Google Scholar ID
 # wechat_qr: # filename of your wechat qr-code saved as an image (e.g., wechat-qr.png if saved to assets/img/wechat-qr.png)
 # whatsapp_number: # your WhatsApp number (full phone number in international format. Omit any zeroes, brackets, or dashes when adding the phone number in international format.)
