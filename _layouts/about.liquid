@@ -38,7 +38,32 @@ layout: default
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    <div class="clearfix">
+      {{ content }}
+
+      {% if page.social %}
+        {% assign socials = site.data.socials %}
+        <nav class="intro-links" aria-label="Contact and profiles">
+          {% if socials.email %}
+            <a href="mailto:{{ socials.email | escape }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+          {% endif %}
+          {% if socials.cv_pdf %}
+            <a href="{{ socials.cv_pdf | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV</a>
+          {% endif %}
+          {% if socials.scholar_userid %}
+            <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid | uri_escape }}">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar
+            </a>
+          {% endif %}
+          {% if socials.rss_icon %}
+            <a href="{{ '/feed.xml' | relative_url }}"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+          {% endif %}
+        </nav>
+        {% if site.contact_note %}
+          <div class="text-center small mb-3">{{ site.contact_note }}</div>
+        {% endif %}
+      {% endif %}
+    </div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
@@ -62,15 +87,6 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
       </h2>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}

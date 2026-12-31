@@ -14,7 +14,7 @@ profile:
     <p>Email: beileicui AT link.cuhk.edu.hk</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+social: true # show contact links below the biography
 
 announcements:
   enabled: true # includes a list of news items
