@@ -2,91 +2,93 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+  {% capture full_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+  <header class="profile-header">
+    <div class="profile-identity">
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          {{ full_name | escape }}
+        {% else %}
+          {{ site.title | escape }}
+        {% endif %}
+      </h1>
+      <p class="profile-affiliation">
+        <a href="{{ page.profile.institution_url | escape }}">{{ page.profile.institution | escape }}</a>
+      </p>
+      <p class="profile-position">{{ page.profile.position | escape }}</p>
+    </div>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2}}px, (min-width: 576px)
-      20vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+    {% if page.profile.image %}
+      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+      {% assign portrait_sizes = '(max-width: 499px) 28vw, (max-width: 640px) 128px, (max-width: 970px) 20vw, 194px' %}
+      <div class="profile-portrait">
+        {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes=portrait_sizes alt=full_name cache_bust=true %}
       </div>
     {% endif %}
 
-    <div class="clearfix">
-      {{ content }}
-
+    <div class="profile-contact">
+      <address>
+        {% for line in page.profile.address %}
+          <div>{{ line | escape }}</div>
+        {% endfor %}
+      </address>
+      <p class="profile-email">Email: {{ page.profile.email | escape }}</p>
       {% if page.social %}
         {% assign socials = site.data.socials %}
-        <nav class="intro-links" aria-label="Contact and profiles">
-          {% if socials.email %}
-            <a href="mailto:{{ socials.email | escape }}" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span>Email</span></a>
-          {% endif %}
+        <nav class="intro-links" aria-label="CV and profiles">
           {% if socials.cv_pdf %}
-            <a href="{{ socials.cv_pdf | relative_url }}" title="CV"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span>CV</span></a>
+            <a href="{{ socials.cv_pdf | relative_url }}" aria-label="CV" title="CV">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+            </a>
           {% endif %}
           {% if socials.scholar_userid %}
-            <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid | uri_escape }}" title="Google Scholar">
-              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span>Google Scholar</span>
+            <a
+              href="https://scholar.google.com/citations?user={{ socials.scholar_userid | uri_escape }}"
+              aria-label="Google Scholar"
+              title="Google Scholar"
+            >
+              <i class="fa-brands fa-google-scholar" aria-hidden="true"></i>
             </a>
           {% endif %}
           {% if socials.linkedin_username %}
-            <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | uri_escape }}/" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | uri_escape }}/" aria-label="LinkedIn" title="LinkedIn">
               <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                 <path
                   fill-rule="evenodd"
                   d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM3.5 9h3.6v11.5H3.5ZM5.3 3.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 1 0 0-4.2ZM9.3 9h3.45v1.57c.59-1.07 1.82-1.86 3.57-1.86 3.62 0 4.28 2.27 4.28 5.32v6.47H17v-5.74c0-1.37-.03-3.12-1.93-3.12-1.93 0-2.2 1.49-2.2 3.02v5.84H9.3Z"
                 ></path>
               </svg>
-              <span>LinkedIn</span>
             </a>
           {% endif %}
           {% if socials.github_username %}
-            <a href="https://github.com/{{ socials.github_username | uri_escape }}" title="GitHub">
-              <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span>
+            <a href="https://github.com/{{ socials.github_username | uri_escape }}" aria-label="GitHub" title="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
             </a>
           {% endif %}
           {% if socials.orcid_id %}
-            <a href="https://orcid.org/{{ socials.orcid_id | uri_escape }}" title="ORCID">
-              <i class="fa-brands fa-orcid" aria-hidden="true"></i> <span>ORCID</span>
+            <a href="https://orcid.org/{{ socials.orcid_id | uri_escape }}" aria-label="ORCID" title="ORCID">
+              <i class="fa-brands fa-orcid" aria-hidden="true"></i>
             </a>
           {% endif %}
           {% if socials.research_gate_profile %}
-            <a href="https://www.researchgate.net/profile/{{ socials.research_gate_profile | uri_escape }}" title="ResearchGate">
-              <i class="fa-brands fa-researchgate" aria-hidden="true"></i> <span>ResearchGate</span>
+            <a
+              href="https://www.researchgate.net/profile/{{ socials.research_gate_profile | uri_escape }}"
+              aria-label="ResearchGate"
+              title="ResearchGate"
+            >
+              <i class="fa-brands fa-researchgate" aria-hidden="true"></i>
             </a>
           {% endif %}
         </nav>
-        {% if site.contact_note %}
-          <div class="text-center small mb-3">{{ site.contact_note }}</div>
-        {% endif %}
       {% endif %}
     </div>
+  </header>
+
+  <article>
+    <section class="biography" aria-labelledby="biography">
+      <h2 id="biography">biography</h2>
+      {{ content }}
+    </section>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}

@@ -2,19 +2,19 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='https://www.ee.cuhk.edu.hk/en-gb/'>The Chinese University of Hong Kong</a>.
 
 profile:
-  align: right
+  institution: The Chinese University of Hong Kong
+  institution_url: https://www.cuhk.edu.hk/en/
+  position: Ph.D. Student
   image: Photo_Cui_Beilei.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>Room 424, Ho Sin-Hang Engineering Building</p>
-    <p>CUHK, Shatin, N.T., Hong Kong, 999077</p>
-    <p>Email: beileicui AT link.cuhk.edu.hk</p>
+  address:
+    - Room 424, Ho Sin-Hang Engineering Building
+    - CUHK, Shatin, N.T., Hong Kong, 999077
+  email: beileicui [AT] link.cuhk.edu.hk
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # show contact links below the biography
+social: true # show CV and profile icons
 visitor_globe_id: "5e3361a9-1757-452f-8047-c8415cc7e2d6"
 
 announcements:
