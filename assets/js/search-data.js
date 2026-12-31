@@ -151,11 +151,11 @@ ninja.data = [{
           window.open("https://inspirehep.net/authors/", "_blank");
         },
       },{
-        id: 'social-rss',
-        title: 'RSS Feed',
+        id: 'social-linkedin',
+        title: 'LinkedIn',
         section: 'Socials',
         handler: () => {
-          window.open("/feed.xml", "_blank");
+          window.open("https://www.linkedin.com/in/beilei-cui-1018b2253", "_blank");
         },
       },{
         id: 'social-scholar',
