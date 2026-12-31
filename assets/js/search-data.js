@@ -137,13 +137,6 @@ ninja.data = [{
           window.open("/assets/pdf/CV_Beilei_Cui.pdf", "_blank");
         },
       },{
-        id: 'social-email',
-        title: 'email',
-        section: 'Socials',
-        handler: () => {
-          window.open("mailto:%62%65%69%6C%65%69%63%75%69@%6C%69%6E%6B.%63%75%68%6B.%65%64%75.%68%6B", "_blank");
-        },
-      },{
         id: 'social-github',
         title: 'GitHub',
         section: 'Socials',
