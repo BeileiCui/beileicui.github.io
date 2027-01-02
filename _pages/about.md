@@ -28,3 +28,5 @@ I am currently a Ph.D. candidate at [Robotics, Embodied AI, Navigation in vivo L
 My research interests include artificial intelligent applications in medical image analysis, robotic perception and robotic navigation. I am recently working on 3D VLMs, Feed-forward Reconstruction and Surgical Assisted Algorithms.
 
 I am always passionate about discussion or potential cooperation opportunities so feel free to contact me via email if have related inquiries! [REN Lab](http://www.labren.org/mm/) is also open for **research interns**, don't hesitate to contact me if you are interested. Specifically, [Student helper programme](https://www.osa.cuhk.edu.hk/flourishingcuhk/student-helper-engagement-scheme/for-students/) are available for CUHK undergraduate & MSc students.
+
+<span aria-hidden="true">🔥</span> <strong style="color: var(--global-theme-color); font-weight: 700">I am currently on the job market</strong> and open to research positions in both academia and industry starting in Fall 2027. Feel free to reach out!
