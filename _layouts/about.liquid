@@ -143,12 +143,31 @@ layout: default
     {% endif %}
 
     {% if page.visitor_globe_id and jekyll.environment == 'production' %}
-      <div class="visitor-globe text-center" role="region" aria-label="Visitors by country or region in the last 24 hours">
-        <script
-          async
-          src="https://feed-pulse.com/api/embed/visitor-globe.js?site_id={{ page.visitor_globe_id | uri_escape }}&amp;map=globe&amp;sz=sm&amp;w=240&amp;theme=sky&amp;speed=slow"
-        ></script>
-      </div>
+      <figure
+        class="visitor-globe text-center"
+        data-site="{{ page.visitor_globe_id | escape }}"
+        data-locations="{{ '/assets/json/globe-locations.json' | relative_url | bust_file_cache }}"
+        data-map="{{ '/assets/img/globe-map.webp' | relative_url | bust_file_cache }}"
+        aria-label="Cumulative visits by country or region"
+        hidden
+      >
+        <div class="globe-view">
+          <canvas width="480" height="480" tabindex="0" role="img" aria-label="Visitor globe. Drag or use the arrow keys to rotate."></canvas>
+          <span class="globe-tip" hidden></span>
+        </div>
+        <figcaption>
+          <details>
+            <summary>Loading visits&hellip;</summary>
+            <ul aria-label="All-time visits by country or region"></ul>
+          </details>
+          <div class="globe-key" hidden>
+            <span>All visits</span>
+            <span>Last 24 hours</span>
+          </div>
+          <a href="https://feed-pulse.com/free-visitor-globe-widget" target="_blank" rel="noopener noreferrer">Backed by FeedPulse</a>
+        </figcaption>
+      </figure>
+      <script defer src="{{ '/assets/js/visitor-globe.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}
   </article>
 </div>

@@ -8,7 +8,7 @@ middle_name:
 last_name: Cui
 contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic homepage of Beilei Cui, PhD student at CUHK, working on 3D reconstruction, medical image analysis, and robotic perception.
+  Personal academic homepage of Beilei Cui, Ph.D. candidate at CUHK, working on 3D reconstruction, medical image analysis, and robotic perception.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.

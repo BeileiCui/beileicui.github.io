@@ -1,10 +1,10 @@
 cv:
   name: Beilei Cui
-  label: Ph.D Student
+  label: Ph.D. Candidate
   email: beileicui@gmail.com
   location: Hong Kong SAR, China
   image: ""
-  summary: Currently a Ph.D student at Robotics, Embodied AI, Navigation in vivo Lab (REN Lab) of the Department of Electronic Engineering, The Chinese University of Hong Kong.
+  summary: Currently a Ph.D. candidate at Robotics, Embodied AI, Navigation in vivo Lab (REN Lab) of the Department of Electronic Engineering, The Chinese University of Hong Kong.
 
   social_networks:
     - network: GitHub
