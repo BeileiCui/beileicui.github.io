@@ -22,14 +22,63 @@
   let lastUpdate = 0;
   let updating = false;
 
-  // Preserve FeedPulse's per-page deduplication, session and opt-out when replacing its 24h-only embed.
+  // A settings visit never counts, even if this browser blocks local storage.
+  function excludeVisit() {
+    const preference = "_fp_ignore_" + site;
+    const url = new URL(location.href);
+    const setting = url.searchParams.get("ignore_me");
+    if (setting !== "true" && setting !== "false") {
+      try {
+        return localStorage.getItem(preference) === "1";
+      } catch {
+        return false;
+      }
+    }
+
+    url.searchParams.delete("ignore_me");
+    history.replaceState(history.state, "", url);
+    const notice = document.createElement("div");
+    notice.className = "alert alert-info text-center";
+    notice.setAttribute("role", "status");
+    document.querySelector('[role="main"]').prepend(notice);
+
+    function save(exclude) {
+      try {
+        if (exclude) localStorage.setItem(preference, "1");
+        else localStorage.removeItem(preference);
+      } catch {
+        notice.className = "alert alert-warning text-center";
+        notice.textContent = "Could not save this setting. Allow site storage and reopen the settings link. This visit was not counted.";
+        return;
+      }
+      document.title = (exclude ? "Visits excluded" : "Visit counting restored") + " | " + document.title.trim();
+      notice.textContent = exclude
+        ? "Visits from this browser are now excluded from the globe."
+        : "Visits from this browser will count again starting with your next visit.";
+    }
+
+    if (setting === "true") {
+      save(true);
+    } else {
+      // Opening a shared link alone should never undo an existing opt-out.
+      const restore = document.createElement("button");
+      restore.type = "button";
+      restore.className = "btn btn-sm btn-primary";
+      restore.textContent = "Resume counting";
+      restore.addEventListener("click", () => save(false));
+      notice.append("Count future visits from this browser? ", restore);
+    }
+    return true;
+  }
+
+  // Keep FeedPulse's per-page deduplication and session handling.
   async function registerVisit() {
     const claimed = "__fpTracked_" + site;
     if (window[claimed]) return;
     window[claimed] = true;
+    if (excludeVisit()) return;
     let session = Math.random().toString(36).slice(2);
     try {
-      if (localStorage.getItem("_fp_ignore_" + site) === "1") return;
       session = sessionStorage.getItem("_ltf_sid") || session;
       sessionStorage.setItem("_ltf_sid", session);
     } catch {
